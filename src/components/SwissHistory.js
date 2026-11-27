@@ -1,554 +1,695 @@
-// src/components/SwissHistory.js
 
-import React, { useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 
 const TEAM_NAMES = {
-  '3F': 'ThirdFeather',
-  FC: 'Fleet CMD',
-  NE: 'NauseousEmoji',
-  SS: 'Shield and Spear',
-  DA: 'Deadly Alliance',
-  FR: 'Fixed or Random',
   DD: 'Dad FPS & The Dial-Up kid',
-  MK: 'Missile knows where it isnt'
+  DA: 'Deadly Alliance',
+  SS: 'Shield and Spear',
+  MK: 'Missile knows where it isnt',
+  FC: 'Fleet CMD',
+  FR: 'Fixed or Random',
+  '3F': 'ThirdFeather',
+  NE: 'NauseousEmoji',
 };
 
-const round1Pairings = [
-  { left: '3F', right: 'DD', leftScore: 0, rightScore: 2 },
-  { left: 'FC', right: 'MK', leftScore: 1, rightScore: 2 },
-  { left: 'NE', right: 'FR', leftScore: 0, rightScore: 0 },
-  { left: 'DA', right: 'SS', leftScore: 2, rightScore: 0 }
-];
-
-const round1Standings = {
-  DD: 3,
-  MK: 3,
-  DA: 3,
-  NE: 1,
-  FR: 1,
-  SS: 0,
-  FC: 0,
-  '3F': 0
-};
-
-const round2Pairings = [
-  { left: 'DA', right: 'DD', leftScore: 0, rightScore: 2 },
-  { left: 'SS', right: 'FC', leftScore: 2, rightScore: 0 },
-  { left: '3F', right: 'FR', leftScore: 0, rightScore: 2 },
-  { left: 'MK', right: 'NE', leftScore: 2, rightScore: 0 }
-];
-
-const round2Standings = {
-  DD: 6,
-  MK: 6,
-  FR: 4,
-  DA: 3,
-  SS: 3,
-  NE: 1,
-  FC: 0,
-  '3F': 0
-};
-
-const round3Pairings = [
-  { left: 'FC', right: '3F', leftScore: 2, rightScore: 0 },
-  { left: 'DD', right: 'MK', leftScore: 2, rightScore: 0 },
-  { left: 'FR', right: 'DA', leftScore: 0, rightScore: 2 },
-  { left: 'SS', right: 'NE', leftScore: 2, rightScore: 0 }
-];
-
-const round3Standings = {
-  DD: 9,
-  MK: 6,
-  DA: 6,
-  SS: 6,
-  FR: 4,
-  FC: 3,
-  NE: 1,
-  '3F': 0
-};
-
-const round4Pairings = [
-  { left: 'DD', right: 'SS', leftScore: 2, rightScore: 0 },
-  { left: 'MK', right: 'DA', leftScore: 0, rightScore: 2  },
-  { left: 'FR', right: 'FC', leftScore: 0, rightScore: 2  },
-  { left: 'NE', right: '3F', leftScore: 0, rightScore: 2  }
-];
-
-const round4Standings = {
-  DD: 12,
-  DA: 9,
-  SS: 6,
-  MK: 6,
-  FC: 6,
-  '3F': 3,
-  FR: 4,
-  NE: 1,
-};
-
-const round5Pairings = [
-  { left: 'DD', right: 'DA', leftScore: 0, rightScore: 0 },
-  { left: 'MK', right: '3F', leftScore: 0, rightScore: 0  },
-  { left: 'FR', right: 'SS', leftScore: 0, rightScore: 0  },
-  { left: 'NE', right: 'FC', leftScore: 0, rightScore: 0  }
-];
-
-function sortPairingsByCombinedPoints(pairings, standingsBeforeRound) {
-  return [...pairings].sort((a, b) => {
-    const aPoints =
-      (standingsBeforeRound[a.left] ?? 0) +
-      (standingsBeforeRound[a.right] ?? 0);
-
-    const bPoints =
-      (standingsBeforeRound[b.left] ?? 0) +
-      (standingsBeforeRound[b.right] ?? 0);
-
-    if (bPoints !== aPoints) {
-      return bPoints - aPoints;
-    }
-
-    const aHighest = Math.max(
-      standingsBeforeRound[a.left] ?? 0,
-      standingsBeforeRound[a.right] ?? 0
-    );
-
-    const bHighest = Math.max(
-      standingsBeforeRound[b.left] ?? 0,
-      standingsBeforeRound[b.right] ?? 0
-    );
-
-    if (bHighest !== aHighest) {
-      return bHighest - aHighest;
-    }
-
-    return a.left.localeCompare(b.left);
-  });
-}
-
-const Pairing = ({
+const match = (
   left,
+  right,
+  leftScore = null,
+  rightScore = null
+) => ({
+  left,
+  right,
   leftScore,
   rightScore,
-  right,
-  winner
-}) => {
-  const finished =
-    leftScore !== undefined &&
-    rightScore !== undefined;
+});
 
-  const leftWon =
-    finished
-      ? leftScore > rightScore
-      : winner === left;
+// Tournament results
+const ROUNDS = [
+  {
+    number: 1,
+    pairings: [
+      match('3F', 'DD', 0, 2),
+      match('FC', 'MK', 1, 2),
+      match('NE', 'FR', 0, 0),
+      match('DA', 'SS', 2, 0),
+    ],
+  },
+  {
+    number: 2,
+    pairings: [
+      match('DA', 'DD', 0, 2),
+      match('SS', 'FC', 2, 0),
+      match('3F', 'FR', 0, 2),
+      match('MK', 'NE', 2, 0),
+    ],
+  },
+  {
+    number: 3,
+    pairings: [
+      match('FC', '3F', 2, 0),
+      match('DD', 'MK', 2, 0),
+      match('FR', 'DA', 0, 2),
+      match('SS', 'NE', 2, 0),
+    ],
+  },
+  {
+    number: 4,
+    pairings: [
+      match('DD', 'SS', 2, 0),
+      match('MK', 'DA', 0, 2),
+      match('FR', 'FC', 0, 2),
+      match('NE', '3F', 0, 2),
+    ],
+  },
+  {
+    number: 5,
+    pairings: [
+      match('DD', 'DA'),
+      match('MK', '3F'),
+      match('FR', 'SS'),
+      match('NE', 'FC'),
+    ],
+  },
+];
 
-  const rightWon =
-    finished
-      ? rightScore > leftScore
-      : winner === right;
+const SWISS_ROUND_COUNT = 4;
 
-  const draw =
-    finished &&
-    leftScore === rightScore;
+const RANK_COLORS = [
+  '#ff3f65',
+  '#ff6658',
+  '#ff9f43',
+  '#f4d35e',
+  '#77d66b',
+  '#28d4b4',
+  '#3cbfff',
+  '#5174ff',
+];
 
-  return (
-    <div className="grid grid-cols-[1fr_auto_1fr] items-center min-h-[72px] px-3 py-3 border border-ionized-blue/60 bg-space-dark/80 rounded">
+const DISPLAY_ORDER = [
+  'DD',
+  'DA',
+  'SS',
+  'MK',
+  'FC',
+  'FR',
+  '3F',
+  'NE',
+];
 
-      <div className="text-center text-2xl font-bold">
-        {left}
-      </div>
+const isFinished = (m) =>
+  Number.isFinite(m.leftScore) &&
+  Number.isFinite(m.rightScore);
 
-      <div className="px-3 text-xl font-bold whitespace-nowrap">
-        {finished ? (
-          <>
-            <span
-              className={
-                draw
-                  ? 'text-starlight-white'
-                  : leftWon
-                  ? 'text-green-400'
-                  : 'text-red-400'
-              }
-            >
-              {leftScore}
-            </span>
-
-            <span className="text-starlight-white mx-1">
-              :
-            </span>
-
-            <span
-              className={
-                draw
-                  ? 'text-starlight-white'
-                  : rightWon
-                  ? 'text-green-400'
-                  : 'text-red-400'
-              }
-            >
-              {rightScore}
-            </span>
-          </>
-        ) : winner ? (
-          <>
-            <span
-              className={
-                leftWon
-                  ? 'text-green-400'
-                  : 'text-red-400'
-              }
-            >
-              {leftWon ? 'W' : 'L'}
-            </span>
-
-            <span className="text-starlight-white mx-1">
-              :
-            </span>
-
-            <span
-              className={
-                rightWon
-                  ? 'text-green-400'
-                  : 'text-red-400'
-              }
-            >
-              {rightWon ? 'W' : 'L'}
-            </span>
-          </>
-        ) : (
-          <span className="text-starlight-white">
-            vs
-          </span>
-        )}
-      </div>
-
-      <div className="text-center text-2xl font-bold">
-        {right}
-      </div>
-
-    </div>
+// Calculate points, records and OMW
+export function calculateStandings(rounds = ROUNDS) {
+  const teams = Object.fromEntries(
+    DISPLAY_ORDER.map((code) => [
+      code,
+      {
+        code,
+        points: 0,
+        wins: 0,
+        losses: 0,
+        draws: 0,
+        played: 0,
+        opponents: [],
+        omw: null,
+      },
+    ])
   );
-};
 
-const StandingCluster = ({
-  points,
-  type = 'neutral',
-  teams
-}) => {
-  const clusterStyles = {
-    winning:
-      'border-green-400 bg-green-950/40',
-    neutral:
-      'border-starlight-white bg-gray-500/20',
-    losing:
-      'border-red-400 bg-red-950/40'
-  };
+  rounds
+    .filter((round) => round.number <= SWISS_ROUND_COUNT)
+    .forEach((round) => {
+      round.pairings.filter(isFinished).forEach((m) => {
+        const left = teams[m.left];
+        const right = teams[m.right];
 
-  const pointStyles = {
-    winning: 'text-green-400',
-    neutral: 'text-starlight-white',
-    losing: 'text-red-400'
+        left.played++;
+        right.played++;
+
+        left.opponents.push(m.right);
+        right.opponents.push(m.left);
+
+        if (m.leftScore === m.rightScore) {
+          left.draws++;
+          right.draws++;
+          left.points++;
+          right.points++;
+        } else {
+          const [winner, loser] =
+            m.leftScore > m.rightScore
+              ? [left, right]
+              : [right, left];
+
+          winner.wins++;
+          winner.points += 3;
+          loser.losses++;
+        }
+      });
+    });
+
+  Object.values(teams).forEach((team) => {
+    const opponents = team.opponents
+      .map((code) => teams[code])
+      .filter((opponent) => opponent.played > 0);
+
+    if (opponents.length) {
+      team.omw =
+        opponents.reduce(
+          (sum, opponent) =>
+            sum +
+            Math.max(
+              1 / 3,
+              opponent.points / (3 * opponent.played)
+            ),
+          0
+        ) / opponents.length;
+    }
+  });
+
+  return Object.values(teams).sort(
+    (a, b) =>
+      b.points - a.points ||
+      Math.round((b.omw || 0) * 1e10) -
+        Math.round((a.omw || 0) * 1e10) ||
+      DISPLAY_ORDER.indexOf(a.code) -
+        DISPLAY_ORDER.indexOf(b.code)
+  );
+}
+
+// Classify matches by ranking difference
+export function matchupLevel(left, right, ranks) {
+  const difference = Math.abs(ranks[left] - ranks[right]);
+
+  if (difference <= 3) {
+    return {
+      name: 'EVEN',
+      difference,
+      color: '#4ade80',
+      classes: 'border-green-400/60',
+    };
+  }
+
+  if (difference === 4) {
+    return {
+      name: 'UNEVEN',
+      difference,
+      color: '#facc15',
+      classes: 'border-yellow-400/60',
+    };
+  }
+
+  return {
+    name: 'STOMP',
+    difference,
+    color: '#f87171',
+    classes: 'border-red-400/60',
   };
+}
+
+const percent = (value) =>
+  value === null ? '—' : `${(value * 100).toFixed(2)}%`;
+
+// Existing website styling
+const heading =
+  'text-3xl font-bold text-ionized-blue border-b-2 border-ionized-blue pb-2';
+
+const panel =
+  'bg-space-dark p-4 rounded-lg shadow-lg border border-ionized-blue/60';
+
+// Colored team abbreviation
+function TeamMark({ code, ranks }) {
+  const color = RANK_COLORS[ranks[code] - 1];
 
   return (
-    <div
-      className={`border-2 rounded-lg overflow-hidden ${clusterStyles[type]}`}
+    <span
+      className="inline-flex items-center justify-center rounded border font-bold text-sm px-2 py-1 whitespace-nowrap"
+      style={{
+        color,
+        borderColor: color,
+        minWidth: '2.75rem',
+      }}
+    >
+      {code}
+    </span>
+  );
+}
+
+// Individual matchup card
+function Matchup({ pairing, ranks, selectedTeam, label }) {
+  const level = matchupLevel(
+    pairing.left,
+    pairing.right,
+    ranks
+  );
+
+  const finished = isFinished(pairing);
+
+  const selected =
+    selectedTeam === pairing.left ||
+    selectedTeam === pairing.right;
+
+  const scoreColor = (a, b) =>
+    a === b
+      ? 'text-starlight-white'
+      : a > b
+      ? 'text-green-400'
+      : 'text-red-400';
+
+  return (
+    <article
+      className={`
+        rounded-lg border p-3 bg-space-dark
+        text-starlight-white transition-opacity duration-200
+        ${level.classes}
+        ${selectedTeam && !selected ? 'opacity-30' : ''}
+        ${selected ? 'ring-2 ring-ionized-blue' : ''}
+      `}
     >
       <div
-        className={`text-center text-2xl font-bold py-2 border-b border-white/20 ${pointStyles[type]}`}
+        className="flex justify-between items-center text-xs font-bold mb-3"
+        style={{ color: level.color }}
       >
-        {points} {points === 1 ? 'Point' : 'Points'}
+        <span>
+          {level.name}
+
+          {label && (
+            <span className="text-metallic-grey font-normal">
+              {' · ' + label}
+            </span>
+          )}
+        </span>
+
+        <span>Δ {level.difference}</span>
       </div>
 
-      <div className="py-1">
-        {teams.map((teamCode) => (
-          <div
-            key={teamCode}
-            className="px-4 py-2 text-center"
-          >
-            {TEAM_NAMES[teamCode]}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 items-center">
+        {/* Left team */}
+        <div className="flex flex-col items-start min-w-0 gap-1">
+          <TeamMark code={pairing.left} ranks={ranks} />
+
+          <strong className="text-sm break-words w-full">
+            {TEAM_NAMES[pairing.left]}
+          </strong>
+
+          <span className="text-xs text-metallic-grey">
+            Rank {ranks[pairing.left]}
+          </span>
+        </div>
+
+        {/* Score */}
+        <div className="text-center whitespace-nowrap">
+          <div className="text-xl font-bold">
+            {finished ? (
+              <>
+                <span
+                  className={scoreColor(
+                    pairing.leftScore,
+                    pairing.rightScore
+                  )}
+                >
+                  {pairing.leftScore}
+                </span>
+
+                <span className="mx-1">:</span>
+
+                <span
+                  className={scoreColor(
+                    pairing.rightScore,
+                    pairing.leftScore
+                  )}
+                >
+                  {pairing.rightScore}
+                </span>
+              </>
+            ) : (
+              'VS'
+            )}
           </div>
-        ))}
+
+          <div className="text-xs text-metallic-grey">
+            {finished ? 'FINAL' : 'UPCOMING'}
+          </div>
+        </div>
+
+        {/* Right team */}
+        <div className="flex flex-col items-end min-w-0 gap-1 text-right">
+          <TeamMark code={pairing.right} ranks={ranks} />
+
+          <strong className="text-sm break-words w-full">
+            {TEAM_NAMES[pairing.right]}
+          </strong>
+
+          <span className="text-xs text-metallic-grey">
+            Rank {ranks[pairing.right]}
+          </span>
+        </div>
       </div>
-    </div>
+    </article>
   );
-};
+}
 
-const FlowColumn = ({ title, children }) => (
-  <div className="min-w-[230px] flex-1 border border-ionized-blue/60 rounded-lg bg-space-dark/90 p-4 flex flex-col">
+// Main component
+export default function SwissHistory() {
+  const [selectedTeam, setSelectedTeam] = useState('');
 
-    <h3 className="text-2xl font-bold text-center border-b border-ionized-blue/50 pb-3 mb-4">
-      {title}
-    </h3>
+  const standings = calculateStandings();
 
-    <div className="flex-grow flex flex-col justify-center">
-      {children}
-    </div>
-
-  </div>
-);
-
-function SwissHistory() {
-  const scrollContainerRef = useRef(null);
-
-  const sortedRound1 = sortPairingsByCombinedPoints(
-    round1Pairings,
-    {}
+  const ranks = Object.fromEntries(
+    standings.map((team, index) => [
+      team.code,
+      index + 1,
+    ])
   );
 
-  const sortedRound2 = sortPairingsByCombinedPoints(
-    round2Pairings,
-    round1Standings
+  const swissRounds = ROUNDS.filter(
+    (round) => round.number <= SWISS_ROUND_COUNT
   );
 
-  const sortedRound3 = sortPairingsByCombinedPoints(
-    round3Pairings,
-    round2Standings
+  const completedRounds = swissRounds.filter(
+    (round) => round.pairings.every(isFinished)
+  ).length;
+
+  const allMatches = ROUNDS.flatMap(
+    (round) => round.pairings
   );
 
-  const sortedRound4 = sortPairingsByCombinedPoints(
-    round4Pairings,
-    round3Standings
+  const completedMatches =
+    allMatches.filter(isFinished).length;
+
+  const teamMatches = allMatches.filter(
+    (m) =>
+      m.left === selectedTeam ||
+      m.right === selectedTeam
   );
 
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-
-    if (container) {
-      container.scrollLeft = container.scrollWidth;
-    }
-  }, []);
+  const unevenMatches = teamMatches.filter(
+    (m) =>
+      matchupLevel(m.left, m.right, ranks).difference >= 4
+  ).length;
 
   return (
-    <section className="mb-10">
+    <section
+      className="text-starlight-white mb-10 space-y-6"
+      aria-label="Swiss tournament overview"
+    >
+      {/* Standings header */}
+      <div>
+        <h2 className={heading}>Standings</h2>
 
-      <style>
-        {`
-          .swiss-history-scroll {
-            scrollbar-width: thin;
-            scrollbar-color: #38bdf8 rgba(15, 23, 42, 0.75);
-          }
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-3 text-sm text-metallic-grey">
+          <span>
+            After {completedRounds} of {SWISS_ROUND_COUNT}{' '}
+            Swiss rounds · {standings.length} teams
+          </span>
 
-          .swiss-history-scroll::-webkit-scrollbar {
-            height: 12px;
-          }
+          <span>
+            {completedMatches} matches complete ·{' '}
+            {allMatches.length - completedMatches} pending
+          </span>
+        </div>
 
-          .swiss-history-scroll::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 999px;
-          }
-
-          .swiss-history-scroll::-webkit-scrollbar-thumb {
-            background: linear-gradient(
-              90deg,
-              #7c3aed,
-              #38bdf8
-            );
-
-            border-radius: 999px;
-            border: 2px solid rgba(15, 23, 42, 0.9);
-
-            box-shadow:
-              0 0 8px rgba(56, 189, 248, 0.45),
-              0 0 12px rgba(124, 58, 237, 0.25);
-          }
-
-          .swiss-history-scroll::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(
-              90deg,
-              #8b5cf6,
-              #67e8f9
-            );
-
-            box-shadow:
-              0 0 10px rgba(103, 232, 249, 0.7),
-              0 0 14px rgba(139, 92, 246, 0.4);
-          }
-        `}
-      </style>
-
-      <h2 className="text-3xl font-bold text-ionized-blue border-b-2 border-ionized-blue pb-2 mb-6">
-        Swiss Tournament Progress
-      </h2>
-
-      <div
-        ref={scrollContainerRef}
-        className="swiss-history-scroll overflow-x-auto pb-4"
-      >
-        <div className="flex gap-5 min-w-[2100px] items-stretch">
-
-          {/* ROUND 1 PAIRINGS */}
-          <FlowColumn title="Round 1 Pairings">
-            <div className="space-y-4">
-              {sortedRound1.map((match) => (
-                <Pairing
-                  key={`${match.left}-${match.right}`}
-                  {...match}
-                />
-              ))}
-            </div>
-          </FlowColumn>
-
-          {/* ROUND 1 RESULTS */}
-          <FlowColumn title="Round 1 Results">
-            <div className="space-y-3">
-
-              <StandingCluster
-                points={3}
-                type="winning"
-                teams={['DA', 'DD', 'MK']}
-              />
-
-              <StandingCluster
-                points={1}
-                type="neutral"
-                teams={['NE', 'FR']}
-              />
-
-              <StandingCluster
-                points={0}
-                type="losing"
-                teams={['SS', '3F', 'FC']}
-              />
-
-            </div>
-          </FlowColumn>
-
-          {/* ROUND 2 PAIRINGS */}
-          <FlowColumn title="Round 2 Pairings">
-            <div className="space-y-4">
-              {sortedRound2.map((match) => (
-                <Pairing
-                  key={`${match.left}-${match.right}`}
-                  {...match}
-                />
-              ))}
-            </div>
-          </FlowColumn>
-
-          {/* ROUND 2 RESULTS */}
-          <FlowColumn title="Round 2 Results">
-            <div className="space-y-3">
-
-              <StandingCluster
-                points={6}
-                type="winning"
-                teams={['DD', 'MK']}
-              />
-
-              <StandingCluster
-                points={4}
-                type="winning"
-                teams={['FR']}
-              />
-
-              <StandingCluster
-                points={3}
-                type="neutral"
-                teams={['DA', 'SS']}
-              />
-
-              <StandingCluster
-                points={1}
-                type="losing"
-                teams={['NE']}
-              />
-
-              <StandingCluster
-                points={0}
-                type="losing"
-                teams={['FC', '3F']}
-              />
-
-            </div>
-          </FlowColumn>
-
-          {/* ROUND 3 PAIRINGS */}
-          <FlowColumn title="Round 3 Pairings">
-            <div className="space-y-4">
-              {sortedRound3.map((match) => (
-                <Pairing
-                  key={`${match.left}-${match.right}`}
-                  {...match}
-                />
-              ))}
-            </div>
-          </FlowColumn>
-
-          {/* ROUND 3 RESULTS */}
-          <FlowColumn title="Round 3 Results">
-            <div className="space-y-3">
-
-              <StandingCluster
-                points={9}
-                type="winning"
-                teams={['DD']}
-              />
-
-              <StandingCluster
-                points={6}
-                type="winning"
-                teams={['MK', 'DA', 'SS']}
-              />
-
-              <StandingCluster
-                points={4}
-                type="neutral"
-                teams={['FR']}
-              />
-
-              <StandingCluster
-                points={3}
-                type="neutral"
-                teams={['FC']}
-              />
-
-              <StandingCluster
-                points={1}
-                type="losing"
-                teams={['NE']}
-              />
-
-              <StandingCluster
-                points={0}
-                type="losing"
-                teams={['3F']}
-              />
-
-            </div>
-          </FlowColumn>
-
-          {/* ROUND 4 PAIRINGS */}
-          <FlowColumn title="Round 4 Pairings">
-            <div className="space-y-4">
-              {sortedRound4.map((match) => (
-                <Pairing
-                  key={`${match.left}-${match.right}`}
-                  {...match}
-                />
-              ))}
-            </div>
-          </FlowColumn>
-
+        <div
+          className="h-2 rounded-full bg-space-dark border border-ionized-blue/60 mt-3 overflow-hidden"
+          role="progressbar"
+          aria-label="Swiss round progress"
+          aria-valuemin={0}
+          aria-valuemax={SWISS_ROUND_COUNT}
+          aria-valuenow={completedRounds}
+        >
+          <div
+            className="h-full bg-ionized-blue"
+            style={{
+              width: `${
+                (completedRounds / SWISS_ROUND_COUNT) * 100
+              }%`,
+            }}
+          />
         </div>
       </div>
 
-      <div className="mt-4 text-sm text-starlight-white/70">
+      {/* Leaderboard */}
+      <div className={`${panel} overflow-x-auto`}>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span className="text-sm text-metallic-grey">
+            Select a team to highlight its matches below.
+          </span>
 
-        <strong>Shortcodes:</strong>{' '}
+          <span className="flex items-center gap-2 text-xs text-metallic-grey">
+            HOT
+            <span
+              className="inline-block rounded"
+              style={{
+                width: 96,
+                height: 6,
+                background: `linear-gradient(90deg, ${RANK_COLORS.join(
+                  ','
+                )})`,
+              }}
+            />
+            COLD
+          </span>
+        </div>
 
-        3F = ThirdFeather ·
-        FC = Fleet CMD ·
-        NE = NauseousEmoji ·
-        SS = Shield and Spear ·
-        DA = Deadly Alliance ·
-        FR = Fixed or Random ·
-        DD = Dad FPS &amp; The Dial-Up kid ·
-        MK = Missile knows where it isnt
+        <table className="w-full text-left text-sm min-w-[540px]">
+          <thead className="text-metallic-grey border-b border-metallic-grey">
+            <tr>
+              <th scope="col" className="p-2">
+                Rank / Team
+              </th>
 
+              <th scope="col" className="p-2 text-center">
+                W–L–D
+              </th>
+
+              <th scope="col" className="p-2 text-right">
+                OMW
+              </th>
+
+              <th scope="col" className="p-2 text-right">
+                Points
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {standings.map((team, index) => (
+              <tr
+                key={team.code}
+                className={`
+                  border-b border-metallic-grey/30
+                  ${
+                    selectedTeam === team.code
+                      ? 'bg-ionized-blue/20'
+                      : ''
+                  }
+                `}
+              >
+                <td className="p-2">
+                  <button
+                    type="button"
+                    aria-pressed={selectedTeam === team.code}
+                    onClick={() =>
+                      setSelectedTeam(
+                        selectedTeam === team.code
+                          ? ''
+                          : team.code
+                      )
+                    }
+                    className="flex items-center gap-2 text-left w-full hover:text-ionized-blue focus-visible:outline focus-visible:outline-ionized-blue rounded"
+                  >
+                    <span
+                      className="font-bold w-6 text-center"
+                      style={{ color: RANK_COLORS[index] }}
+                    >
+                      {index + 1}
+                    </span>
+
+                    <TeamMark
+                      code={team.code}
+                      ranks={ranks}
+                    />
+
+                    <span className="font-medium">
+                      {TEAM_NAMES[team.code]}
+                    </span>
+                  </button>
+                </td>
+
+                <td className="p-2 text-center whitespace-nowrap">
+                  {team.wins}–{team.losses}–{team.draws}
+                </td>
+
+                <td className="p-2 text-right whitespace-nowrap">
+                  {percent(team.omw)}
+                </td>
+
+                <td className="p-2 text-right">
+                  <span className="inline-block bg-ionized-blue text-space-dark px-3 py-1 rounded-full font-bold">
+                    {team.points}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <p className="text-xs text-metallic-grey mt-3">
+          OMW uses a 33.33% minimum opponent match-win
+          percentage. Exact points/OMW ties retain the
+          supplied display order.
+        </p>
       </div>
 
+      {/* Swiss progress header */}
+      <div>
+        <h2 className={heading}>
+          Swiss Tournament Progress
+        </h2>
+
+        <div className="flex flex-wrap items-end justify-between gap-4 mt-4">
+          <div>
+            <p className="text-sm text-metallic-grey mb-2">
+              Matchup analysis by rank after Round{' '}
+              {completedRounds}
+            </p>
+
+            <div className="flex flex-wrap gap-3 text-xs font-bold">
+              <span className="text-green-400">
+                EVEN · Δ 0–3
+              </span>
+
+              <span className="text-yellow-400">
+                UNEVEN · Δ 4
+              </span>
+
+              <span className="text-red-400">
+                STOMP · Δ 5+
+              </span>
+            </div>
+          </div>
+
+          {/* Team selection */}
+          <div className="flex flex-wrap items-end gap-3">
+            <label className="flex flex-col gap-1 text-sm">
+              <span className="text-metallic-grey">
+                Highlight team
+              </span>
+
+              <select
+                value={selectedTeam}
+                onChange={(event) =>
+                  setSelectedTeam(event.target.value)
+                }
+                className="bg-space-dark text-starlight-white border border-ionized-blue rounded p-2 max-w-full"
+              >
+                <option value="">All teams</option>
+
+                {standings.map((team) => (
+                  <option
+                    value={team.code}
+                    key={team.code}
+                  >
+                    #{ranks[team.code]} ·{' '}
+                    {TEAM_NAMES[team.code]}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {selectedTeam && (
+              <div
+                className="text-sm text-metallic-grey"
+                aria-live="polite"
+              >
+                <strong className="text-starlight-white">
+                  {teamMatches.length}
+                </strong>{' '}
+                pairings ·{' '}
+
+                <strong className="text-starlight-white">
+                  {unevenMatches}
+                </strong>{' '}
+                uneven / stomp
+              </div>
+            )}
+          </div>
+        </div>
+
+        <p className="text-xs text-metallic-grey mt-3">
+          Δ is the absolute gap between Swiss ranking
+          positions, not a prediction or a measure of the
+          actual game score. Pending matches are included
+          in the highlight totals.
+        </p>
+      </div>
+
+      {/* Tournament rounds */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {ROUNDS.map((round) => {
+          const completed =
+            round.pairings.filter(isFinished).length;
+
+          const postSwiss =
+            round.number > SWISS_ROUND_COUNT;
+
+          return (
+            <section
+              key={round.number}
+              className={panel}
+            >
+              <header className="flex justify-between gap-3 items-center border-b border-ionized-blue/50 pb-3 mb-4">
+                <div>
+                  <h3 className="text-xl font-bold text-ionized-blue">
+                    Round {round.number}
+                  </h3>
+
+                  {postSwiss && (
+                    <span className="text-xs text-metallic-grey">
+                      Grand Final + Bonus Round
+                    </span>
+                  )}
+                </div>
+
+                <div className="text-right text-xs">
+                  <div className="font-bold text-starlight-white">
+                    {completed === round.pairings.length
+                      ? 'COMPLETE'
+                      : completed
+                      ? 'IN PROGRESS'
+                      : 'NEXT UP'}
+                  </div>
+
+                  <div className="text-metallic-grey">
+                    {completed} / {round.pairings.length}{' '}
+                    matches
+                  </div>
+                </div>
+              </header>
+
+              <div className="space-y-3">
+                {round.pairings.map((pairing, index) => (
+                  <Matchup
+                    key={`${pairing.left}-${pairing.right}`}
+                    pairing={pairing}
+                    ranks={ranks}
+                    selectedTeam={selectedTeam}
+                    label={
+                      postSwiss
+                        ? index === 0
+                          ? 'Grand Final'
+                          : 'Bonus Round'
+                        : null
+                    }
+                  />
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </section>
   );
 }
-
-export default SwissHistory;

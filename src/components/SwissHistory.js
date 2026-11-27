@@ -246,8 +246,15 @@ function TeamMark({ code, selected, toggle }) {
       }
       aria-pressed={selected === code}
       onClick={() => toggle(code)}
-      className="font-bold text-sm rounded px-2 py-1"
+      className="font-bold text-sm rounded"
       style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: '42px',
+        height: '30px',
+        flexShrink: 0,
+        boxSizing: 'border-box',
         color,
         border: '1px solid ' + color,
         backgroundColor:

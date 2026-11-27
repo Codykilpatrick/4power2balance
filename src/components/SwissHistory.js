@@ -394,6 +394,7 @@ function FlowColumn({ title, results, children }) {
 // INTERMEDIATE ROUND RESULTS
 // ============================================================
 
+
 function RoundResults({ number, selected, toggle }) {
   const groups = {};
 
@@ -413,63 +414,53 @@ function RoundResults({ number, selected, toggle }) {
       {Object.keys(groups)
         .map(Number)
         .sort((a, b) => b - a)
-        .map(points => {
-
-          const ratio = points / (number * 3);
-
-          const color =
-            ratio >= 2 / 3
-              ? '#4ade80'
-              : ratio < 1 / 3
-              ? '#f87171'
-              : '#94a3b8';
-
-          return (
+        .map(points => (
+          <div
+            key={points}
+            className="rounded-lg overflow-hidden"
+            style={{
+              border: '1px solid #475569',
+              backgroundColor: 'rgba(148, 163, 184, 0.05)'
+            }}
+          >
             <div
-              key={points}
-              className="rounded-lg overflow-hidden"
+              className="text-center font-bold py-2 text-starlight-white"
               style={{
-                border: '1px solid ' + color
+                borderBottom: '1px solid #475569',
+                backgroundColor: 'rgba(148, 163, 184, 0.10)'
               }}
             >
-              <div
-                className="text-center font-bold py-1"
-                style={{
-                  color,
-                  backgroundColor: color + '15'
-                }}
-              >
-                {points} {points === 1 ? 'Pt' : 'Pts'}
-              </div>
-
-              <div className="flex flex-wrap justify-center gap-1 p-2">
-                {groups[points]
-                  .slice()
-                  .sort((a, b) => RANKS[a] - RANKS[b])
-                  .map(code => (
-                    <span
-                      key={code}
-                      style={{
-                        opacity:
-                          selected && selected !== code
-                            ? 0.3
-                            : 1
-                      }}
-                    >
-                      <TeamMark
-                        code={code}
-                        selected={selected}
-                        toggle={toggle}
-                      />
-                    </span>
-                  ))}
-              </div>
+              {points} {points === 1 ? 'Pt' : 'Pts'}
             </div>
-          );
-        })}
+
+            <div className="flex flex-wrap justify-center gap-2 p-2">
+              {groups[points]
+                .slice()
+                .sort((a, b) => RANKS[a] - RANKS[b])
+                .map(code => (
+                  <span
+                    key={code}
+                    style={{
+                      opacity:
+                        selected && selected !== code
+                          ? 0.3
+                          : 1
+                    }}
+                  >
+                    <TeamMark
+                      code={code}
+                      selected={selected}
+                      toggle={toggle}
+                    />
+                  </span>
+                ))}
+            </div>
+          </div>
+        ))}
     </FlowColumn>
   );
 }
+
 
 // ============================================================
 // MAIN COMPONENT
@@ -704,64 +695,81 @@ export default function SwissHistory() {
           Round 5
           ========================================== */}
 
-      <div
-        className="swiss-history-scroll overflow-x-auto pb-4"
-        style={{
-          width: '100%',
-          maxWidth: '100%',
-          scrollbarWidth: 'thin',
-          scrollbarColor: '#38bdf8 #0f172a'
-        }}
-      >
+      
+<div
+  className="swiss-history-scroll overflow-x-auto pb-4"
+  style={{
+    width: '100%',
+    maxWidth: '100%',
+    scrollbarWidth: 'thin',
+    scrollbarColor: '#38bdf8 #0f172a'
+  }}
+>
+  <div
+    style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(5, minmax(190px, 1fr))',
+      gap: '12px',
+      minWidth: '998px',
+      alignItems: 'stretch'
+    }}
+  >
+    {ROUNDS.map((round, index) => (
+      <React.Fragment key={index}>
+
+        {/* PAIRINGS - TOP ROW */}
+
         <div
-          className="flex gap-3 items-stretch"
-          style={{ minWidth: 1590 }}
+          style={{
+            gridColumn: index + 1,
+            gridRow: 1,
+            display: 'flex',
+            minWidth: 0
+          }}
         >
-
-          {ROUNDS.map((round, index) => (
-            <React.Fragment key={index}>
-
-              {/* Pairings column */}
-
-              <FlowColumn
-                title={'Round ' + (index + 1)}
-              >
-                {sortPairings(round).map(pairing => (
-                  <Pairing
-                    key={
-                      pairing.left +
-                      '-' +
-                      pairing.right
-                    }
-                    pairing={pairing}
-                    selected={selected}
-                    toggle={toggle}
-                  />
-                ))}
-              </FlowColumn>
-
-              {/* Intermediate results column */}
-
-              {index < SWISS_ROUNDS && (
-                <RoundResults
-                  number={index + 1}
-                  selected={selected}
-                  toggle={toggle}
-                />
-              )}
-
-            </React.Fragment>
-          ))}
-
+          <FlowColumn
+            title={'Round ' + (index + 1)}
+          >
+            {sortPairings(round).map(pairing => (
+              <Pairing
+                key={
+                  pairing.left +
+                  '-' +
+                  pairing.right
+                }
+                pairing={pairing}
+                selected={selected}
+                toggle={toggle}
+              />
+            ))}
+          </FlowColumn>
         </div>
-      </div>
 
-      <p className="text-xs text-metallic-grey mt-3">
-        Rank colors and matchup ordering use overall
-        Swiss standings. Δ is the rank difference,
-        not the match score. Round 5 is not part
-        of Swiss qualification.
-      </p>
+        {/* RESULTS - BOTTOM ROW */}
+
+        {index < SWISS_ROUNDS && (
+          <div
+            style={{
+              gridColumn: index + 1,
+              gridRow: 2,
+              display: 'flex',
+              alignSelf: 'start',
+              minWidth: 0
+            }}
+          >
+            <RoundResults
+              number={index + 1}
+              selected={selected}
+              toggle={toggle}
+            />
+          </div>
+        )}
+
+      </React.Fragment>
+    ))}
+  </div>
+</div>
+
 
     </section>
   );

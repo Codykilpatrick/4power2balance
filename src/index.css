@@ -24,3 +24,15 @@
 .marginTop20 {
   margin-top: 20px;
 }
+.swiss-rounds-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 16px;
+}
+
+.swiss-rounds-grid > section {
+  min-width: 0;
+}

@@ -79,10 +79,10 @@ const round4Standings = {
   DA: 9,
   SS: 6,
   MK: 6,
+  FC: 6,
+  '3F': 3,
   FR: 4,
-  FC: 3,
   NE: 1,
-  '3F': 0
 };
 
 const round5Pairings = [

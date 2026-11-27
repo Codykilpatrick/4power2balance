@@ -627,7 +627,7 @@ export default function SwissHistory() {
       </div>
 
       {/* Tournament rounds */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="swiss-rounds-grid">
         {ROUNDS.map((round) => {
           const completed =
             round.pairings.filter(isFinished).length;

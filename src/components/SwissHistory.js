@@ -681,7 +681,7 @@ export default function SwissHistory() {
           {' '}{counts.EVEN} Even
           {' · '}{counts.UNEVEN} Uneven
           {' · '}{counts.STOMP} Stomp
-          {' '}(including scheduled matches)
+          {' '}
         </div>
       )}
 

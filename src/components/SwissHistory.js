@@ -71,10 +71,10 @@ const ROUNDS = [
     match('NE', '3F', 0, 2)
   ],
   [
-    match('DD', 'DA', null, null, 'Grand Final'),
-    match('MK', '3F', null, null, 'Bonus Round'),
-    match('FR', 'SS', null, null, 'Bonus Round'),
-    match('NE', 'FC', null, null, 'Bonus Round')
+    match('DD', 'DA', null, null),
+    match('MK', '3F', null, null),
+    match('FR', 'SS', null, null),
+    match('NE', 'FC', null, null)
   ]
 ];
 

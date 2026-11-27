@@ -74,6 +74,24 @@ const round4Pairings = [
   { left: 'NE', right: '3F', leftScore: 0, rightScore: 2  }
 ];
 
+const round4Standings = {
+  DD: 12,
+  DA: 9,
+  SS: 6,
+  MK: 6,
+  FR: 4,
+  FC: 3,
+  NE: 1,
+  '3F': 0
+};
+
+const round5Pairings = [
+  { left: 'DD', right: 'DA', leftScore: 0, rightScore: 0 },
+  { left: 'MK', right: '3F', leftScore: 0, rightScore: 0  },
+  { left: 'FR', right: 'SS', leftScore: 0, rightScore: 0  },
+  { left: 'NE', right: 'FC', leftScore: 0, rightScore: 0  }
+];
+
 function sortPairingsByCombinedPoints(pairings, standingsBeforeRound) {
   return [...pairings].sort((a, b) => {
     const aPoints =

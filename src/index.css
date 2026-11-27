@@ -24,9 +24,12 @@
 .marginTop20 {
   margin-top: 20px;
 }
+
 .swiss-rounds-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(260px, 1fr));
+  grid-template-columns:
+    repeat(4, minmax(260px, 1fr) minmax(200px, 0.8fr))
+    minmax(260px, 1fr);
   gap: 16px;
   align-items: start;
   overflow-x: auto;
@@ -35,4 +38,23 @@
 
 .swiss-rounds-grid > section {
   min-width: 0;
+}
+
+.swiss-rounds-grid {
+  scrollbar-width: thin;
+  scrollbar-color: #38bdf8 rgba(15, 23, 42, 0.75);
+}
+
+.swiss-rounds-grid::-webkit-scrollbar {
+  height: 12px;
+}
+
+.swiss-rounds-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #7c3aed, #38bdf8);
+  border-radius: 999px;
+}
+
+.swiss-rounds-grid::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.75);
+  border-radius: 999px;
 }

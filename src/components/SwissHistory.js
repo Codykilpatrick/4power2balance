@@ -1,6 +1,10 @@
 
 import React, { useState } from 'react';
 
+// ============================================================
+// TEAM DATA
+// ============================================================
+
 const TEAM_NAMES = {
   DD: 'Dad FPS & The Dial-Up kid',
   DA: 'Deadly Alliance',
@@ -11,6 +15,30 @@ const TEAM_NAMES = {
   '3F': 'ThirdFeather',
   NE: 'NauseousEmoji',
 };
+
+const DISPLAY_ORDER = [
+  'DD',
+  'DA',
+  'SS',
+  'MK',
+  'FC',
+  'FR',
+  '3F',
+  'NE',
+];
+
+const RANK_COLORS = [
+  '#ff3f65',
+  '#ff6658',
+  '#ff9f43',
+  '#f4d35e',
+  '#77d66b',
+  '#28d4b4',
+  '#3cbfff',
+  '#5174ff',
+];
+
+const SWISS_ROUND_COUNT = 4;
 
 const match = (
   left,
@@ -24,7 +52,10 @@ const match = (
   rightScore,
 });
 
-// Tournament results
+// ============================================================
+// TOURNAMENT RESULTS
+// ============================================================
+
 const ROUNDS = [
   {
     number: 1,
@@ -73,35 +104,34 @@ const ROUNDS = [
   },
 ];
 
-const SWISS_ROUND_COUNT = 4;
+// ============================================================
+// STYLING
+// ============================================================
 
-const RANK_COLORS = [
-  '#ff3f65',
-  '#ff6658',
-  '#ff9f43',
-  '#f4d35e',
-  '#77d66b',
-  '#28d4b4',
-  '#3cbfff',
-  '#5174ff',
-];
+const heading =
+  'text-3xl font-bold text-ionized-blue ' +
+  'border-b-2 border-ionized-blue pb-2';
 
-const DISPLAY_ORDER = [
-  'DD',
-  'DA',
-  'SS',
-  'MK',
-  'FC',
-  'FR',
-  '3F',
-  'NE',
-];
+const panel =
+  'bg-space-dark rounded-lg shadow-lg ' +
+  'border border-ionized-blue/60 p-3';
+
+const roundHeader =
+  'border-b border-ionized-blue/50 pb-3 mb-3';
+
+// ============================================================
+// TOURNAMENT CALCULATIONS
+// ============================================================
 
 const isFinished = (m) =>
   Number.isFinite(m.leftScore) &&
   Number.isFinite(m.rightScore);
 
-// Calculate points, records and OMW
+const percent = (value) =>
+  value == null
+    ? '—'
+    : `${(value * 100).toFixed(2)}%`;
+
 export function calculateStandings(rounds = ROUNDS) {
   const teams = Object.fromEntries(
     DISPLAY_ORDER.map((code) => [
@@ -120,54 +150,69 @@ export function calculateStandings(rounds = ROUNDS) {
   );
 
   rounds
-    .filter((round) => round.number <= SWISS_ROUND_COUNT)
+    .filter(
+      (round) => round.number <= SWISS_ROUND_COUNT
+    )
     .forEach((round) => {
-      round.pairings.filter(isFinished).forEach((m) => {
-        const left = teams[m.left];
-        const right = teams[m.right];
+      round.pairings
+        .filter(isFinished)
+        .forEach((m) => {
+          const left = teams[m.left];
+          const right = teams[m.right];
 
-        left.played++;
-        right.played++;
+          left.played++;
+          right.played++;
 
-        left.opponents.push(m.right);
-        right.opponents.push(m.left);
+          left.opponents.push(m.right);
+          right.opponents.push(m.left);
 
-        if (m.leftScore === m.rightScore) {
-          left.draws++;
-          right.draws++;
-          left.points++;
-          right.points++;
-        } else {
-          const [winner, loser] =
-            m.leftScore > m.rightScore
-              ? [left, right]
-              : [right, left];
+          if (m.leftScore === m.rightScore) {
+            left.draws++;
+            right.draws++;
 
-          winner.wins++;
-          winner.points += 3;
-          loser.losses++;
-        }
-      });
+            left.points++;
+            right.points++;
+          } else {
+            const [winner, loser] =
+              m.leftScore > m.rightScore
+                ? [left, right]
+                : [right, left];
+
+            winner.wins++;
+            winner.points += 3;
+
+            loser.losses++;
+          }
+        });
     });
+
+  // Calculate Opponent Match Win Percentage
+  // Each opponent has a minimum MWP of 33.33%.
 
   Object.values(teams).forEach((team) => {
     const opponents = team.opponents
       .map((code) => teams[code])
       .filter((opponent) => opponent.played > 0);
 
-    if (opponents.length) {
+    if (opponents.length > 0) {
       team.omw =
-        opponents.reduce(
-          (sum, opponent) =>
+        opponents.reduce((sum, opponent) => {
+          const matchWinPercentage =
+            opponent.points /
+            (3 * opponent.played);
+
+          return (
             sum +
-            Math.max(
-              1 / 3,
-              opponent.points / (3 * opponent.played)
-            ),
-          0
-        ) / opponents.length;
+            Math.max(1 / 3, matchWinPercentage)
+          );
+        }, 0) / opponents.length;
     }
   });
+
+  // Ranking:
+  // 1. Points
+  // 2. OMW
+  // 3. Display order for exact ties
 
   return Object.values(teams).sort(
     (a, b) =>
@@ -179,16 +224,21 @@ export function calculateStandings(rounds = ROUNDS) {
   );
 }
 
-// Classify matches by ranking difference
+// ============================================================
+// MATCHUP CLASSIFICATION
+// ============================================================
+
 export function matchupLevel(left, right, ranks) {
-  const difference = Math.abs(ranks[left] - ranks[right]);
+  const difference = Math.abs(
+    ranks[left] - ranks[right]
+  );
 
   if (difference <= 3) {
     return {
       name: 'EVEN',
       difference,
       color: '#4ade80',
-      classes: 'border-green-400/60',
+      background: 'rgba(74, 222, 128, 0.06)',
     };
   }
 
@@ -197,7 +247,7 @@ export function matchupLevel(left, right, ranks) {
       name: 'UNEVEN',
       difference,
       color: '#facc15',
-      classes: 'border-yellow-400/60',
+      background: 'rgba(250, 204, 21, 0.06)',
     };
   }
 
@@ -205,40 +255,260 @@ export function matchupLevel(left, right, ranks) {
     name: 'STOMP',
     difference,
     color: '#f87171',
-    classes: 'border-red-400/60',
+    background: 'rgba(248, 113, 113, 0.06)',
   };
 }
 
-const percent = (value) =>
-  value === null ? '—' : `${(value * 100).toFixed(2)}%`;
+// Sort matches by combined strength of both teams.
+// Example: Rank 1 vs Rank 2 has a combined rank of 3.
 
-// Existing website styling
-const heading =
-  'text-3xl font-bold text-ionized-blue border-b-2 border-ionized-blue pb-2';
+function sortPairings(pairings, ranks) {
+  return [...pairings].sort((a, b) => {
+    const combinedA =
+      ranks[a.left] + ranks[a.right];
 
-const panel =
-  'bg-space-dark p-4 rounded-lg shadow-lg border border-ionized-blue/60';
+    const combinedB =
+      ranks[b.left] + ranks[b.right];
 
-// Colored team abbreviation
-function TeamMark({ code, ranks }) {
-  const color = RANK_COLORS[ranks[code] - 1];
+    const bestRankA = Math.min(
+      ranks[a.left],
+      ranks[a.right]
+    );
 
+    const bestRankB = Math.min(
+      ranks[b.left],
+      ranks[b.right]
+    );
+
+    return (
+      combinedA - combinedB ||
+      bestRankA - bestRankB
+    );
+  });
+}
+
+function isGrandFinal(pairing) {
   return (
-    <span
-      className="inline-flex items-center justify-center rounded border font-bold text-sm px-2 py-1 whitespace-nowrap"
-      style={{
-        color,
-        borderColor: color,
-        minWidth: '2.75rem',
-      }}
-    >
-      {code}
-    </span>
+    (pairing.left === 'DD' &&
+      pairing.right === 'DA') ||
+    (pairing.left === 'DA' &&
+      pairing.right === 'DD')
   );
 }
 
-// Individual matchup card
-function Matchup({ pairing, ranks, selectedTeam, label }) {
+// ============================================================
+// TEAM MARKER
+// ============================================================
+
+function TeamMark({
+  code,
+  ranks,
+  onClick,
+  selected = false,
+}) {
+  const color =
+    RANK_COLORS[ranks[code] - 1];
+
+  return (
+    <button
+      type="button"
+      title={`${TEAM_NAMES[code]} — Rank ${ranks[code]}`}
+      onClick={onClick}
+      aria-pressed={selected}
+      className="
+        inline-flex items-center justify-center
+        rounded font-bold text-sm
+        transition-all duration-200
+      "
+      style={{
+        color,
+        border: `1px solid ${color}`,
+        backgroundColor: selected
+          ? `${color}35`
+          : `${color}12`,
+        minWidth: '42px',
+        padding: '4px 6px',
+        cursor: onClick ? 'pointer' : 'default',
+      }}
+    >
+      {code}
+    </button>
+  );
+}
+
+// ============================================================
+// STANDINGS TABLE
+// ============================================================
+
+function StandingsTable({
+  standings,
+  ranks,
+  selectedTeam,
+  toggleTeam,
+}) {
+  return (
+    <div className={`${panel} overflow-x-auto`}>
+      <div className="
+        flex flex-wrap items-center
+        justify-between gap-3 mb-4
+      ">
+        <span className="text-sm text-metallic-grey">
+          Select a team to highlight its matches.
+        </span>
+
+        {/* Strength scale */}
+
+        <div className="
+          flex items-center gap-2
+          text-xs text-metallic-grey
+        ">
+          <span>STRONG</span>
+
+          <div
+            style={{
+              width: '150px',
+              height: '8px',
+              borderRadius: '4px',
+              background: `linear-gradient(
+                90deg,
+                ${RANK_COLORS.join(',')}
+              )`,
+            }}
+          />
+
+          <span>WEAK</span>
+        </div>
+      </div>
+
+      <table
+        className="w-full text-left text-sm"
+        style={{ minWidth: '540px' }}
+      >
+        <thead className="
+          text-metallic-grey
+          border-b border-metallic-grey
+        ">
+          <tr>
+            <th className="p-2">Rank</th>
+            <th className="p-2">Team</th>
+            <th className="p-2 text-center">
+              W–L–D
+            </th>
+            <th className="p-2 text-right">
+              OMW
+            </th>
+            <th className="p-2 text-right">
+              Points
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {standings.map((team, index) => {
+            const color = RANK_COLORS[index];
+
+            const selected =
+              selectedTeam === team.code;
+
+            return (
+              <tr
+                key={team.code}
+                onClick={() =>
+                  toggleTeam(team.code)
+                }
+                className="
+                  border-b border-metallic-grey/30
+                  cursor-pointer
+                  transition-all duration-200
+                "
+                style={{
+                  backgroundColor: selected
+                    ? `${color}18`
+                    : 'transparent',
+                }}
+              >
+                <td
+                  className="p-2 font-bold"
+                  style={{ color }}
+                >
+                  {index + 1}
+                </td>
+
+                <td className="p-2">
+                  <div className="
+                    flex items-center gap-3
+                  ">
+                    <TeamMark
+                      code={team.code}
+                      ranks={ranks}
+                      selected={selected}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggleTeam(team.code);
+                      }}
+                    />
+
+                    <span className="font-medium">
+                      {TEAM_NAMES[team.code]}
+                    </span>
+                  </div>
+                </td>
+
+                <td className="
+                  p-2 text-center whitespace-nowrap
+                ">
+                  {team.wins}–{team.losses}–{team.draws}
+                </td>
+
+                <td className="
+                  p-2 text-right whitespace-nowrap
+                ">
+                  {percent(team.omw)}
+                </td>
+
+                <td className="p-2 text-right">
+                  <span
+                    className="
+                      inline-block font-bold
+                      rounded px-3 py-1
+                    "
+                    style={{
+                      color,
+                      backgroundColor: `${color}20`,
+                      minWidth: '40px',
+                      textAlign: 'center',
+                    }}
+                  >
+                    {team.points}
+                  </span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      <p className="
+        text-xs text-metallic-grey mt-3
+      ">
+        OMW uses a minimum opponent match-win
+        percentage of 33.33%.
+      </p>
+    </div>
+  );
+}
+
+// ============================================================
+// INDIVIDUAL MATCHUP
+// ============================================================
+
+function Matchup({
+  pairing,
+  ranks,
+  selectedTeam,
+  toggleTeam,
+  label,
+}) {
   const level = matchupLevel(
     pairing.left,
     pairing.right,
@@ -251,107 +521,154 @@ function Matchup({ pairing, ranks, selectedTeam, label }) {
     selectedTeam === pairing.left ||
     selectedTeam === pairing.right;
 
-  const scoreColor = (a, b) =>
-    a === b
-      ? 'text-starlight-white'
-      : a > b
-      ? 'text-green-400'
-      : 'text-red-400';
+  const dimmed =
+    selectedTeam && !selected;
+
+  const scoreColor = (a, b) => {
+    if (a === b) return '#ffffff';
+    return a > b ? '#4ade80' : '#f87171';
+  };
 
   return (
     <article
-      className={`
-        rounded-lg border p-3 bg-space-dark
-        text-starlight-white transition-opacity duration-200
-        ${level.classes}
-        ${selectedTeam && !selected ? 'opacity-30' : ''}
-        ${selected ? 'ring-2 ring-ionized-blue' : ''}
-      `}
+      className="
+        rounded-lg p-3
+        transition-all duration-200
+      "
+      style={{
+        border: `1px solid ${level.color}`,
+        backgroundColor: level.background,
+        opacity: dimmed ? 0.25 : 1,
+        boxShadow: selected
+          ? `0 0 10px ${level.color}60`
+          : 'none',
+      }}
     >
+      {/* Matchup classification */}
+
       <div
-        className="flex justify-between items-center text-xs font-bold mb-3"
+        className="
+          flex items-center justify-between
+          text-xs font-bold mb-3
+        "
         style={{ color: level.color }}
       >
-        <span>
-          {level.name}
-
-          {label && (
-            <span className="text-metallic-grey font-normal">
-              {' · ' + label}
-            </span>
-          )}
-        </span>
-
+        <span>{level.name}</span>
         <span>Δ {level.difference}</span>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 items-center">
-        {/* Left team */}
-        <div className="flex flex-col items-start min-w-0 gap-1">
-          <TeamMark code={pairing.left} ranks={ranks} />
+      {/* Teams and score */}
 
-          <strong className="text-sm break-words w-full">
-            {TEAM_NAMES[pairing.left]}
-          </strong>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr auto 1fr',
+          alignItems: 'center',
+          gap: '6px',
+        }}
+      >
+        <div className="
+          flex flex-col items-center gap-1
+        ">
+          <TeamMark
+            code={pairing.left}
+            ranks={ranks}
+            selected={
+              selectedTeam === pairing.left
+            }
+            onClick={() =>
+              toggleTeam(pairing.left)
+            }
+          />
 
-          <span className="text-xs text-metallic-grey">
-            Rank {ranks[pairing.left]}
+          <span className="
+            text-xs text-metallic-grey
+          ">
+            #{ranks[pairing.left]}
           </span>
         </div>
 
-        {/* Score */}
-        <div className="text-center whitespace-nowrap">
-          <div className="text-xl font-bold">
-            {finished ? (
-              <>
-                <span
-                  className={scoreColor(
+        <div className="
+          text-center font-bold
+          text-lg whitespace-nowrap
+        ">
+          {finished ? (
+            <>
+              <span
+                style={{
+                  color: scoreColor(
                     pairing.leftScore,
                     pairing.rightScore
-                  )}
-                >
-                  {pairing.leftScore}
-                </span>
+                  ),
+                }}
+              >
+                {pairing.leftScore}
+              </span>
 
-                <span className="mx-1">:</span>
+              <span className="mx-1">:</span>
 
-                <span
-                  className={scoreColor(
+              <span
+                style={{
+                  color: scoreColor(
                     pairing.rightScore,
                     pairing.leftScore
-                  )}
-                >
-                  {pairing.rightScore}
-                </span>
-              </>
-            ) : (
-              'VS'
-            )}
-          </div>
-
-          <div className="text-xs text-metallic-grey">
-            {finished ? 'FINAL' : 'UPCOMING'}
-          </div>
+                  ),
+                }}
+              >
+                {pairing.rightScore}
+              </span>
+            </>
+          ) : (
+            <span className="text-metallic-grey">
+              VS
+            </span>
+          )}
         </div>
 
-        {/* Right team */}
-        <div className="flex flex-col items-end min-w-0 gap-1 text-right">
-          <TeamMark code={pairing.right} ranks={ranks} />
+        <div className="
+          flex flex-col items-center gap-1
+        ">
+          <TeamMark
+            code={pairing.right}
+            ranks={ranks}
+            selected={
+              selectedTeam === pairing.right
+            }
+            onClick={() =>
+              toggleTeam(pairing.right)
+            }
+          />
 
-          <strong className="text-sm break-words w-full">
-            {TEAM_NAMES[pairing.right]}
-          </strong>
-
-          <span className="text-xs text-metallic-grey">
-            Rank {ranks[pairing.right]}
+          <span className="
+            text-xs text-metallic-grey
+          ">
+            #{ranks[pairing.right]}
           </span>
         </div>
       </div>
+
+      {label && (
+        <div className="
+          text-center text-xs
+          text-metallic-grey mt-2
+        ">
+          {label}
+        </div>
+      )}
     </article>
   );
 }
 
-function RoundResults({ roundNumber, ranks, selectedTeam }) {
+// ============================================================
+// INTERMEDIATE RESULTS
+// ============================================================
+
+function RoundResults({
+  roundNumber,
+  ranks,
+  selectedTeam,
+  toggleTeam,
+}) {
   const roundStandings = calculateStandings(
     ROUNDS.filter(
       (round) => round.number <= roundNumber
@@ -373,74 +690,99 @@ function RoundResults({ roundNumber, ranks, selectedTeam }) {
     .sort((a, b) => b - a);
 
   return (
-    <section className={panel}>
-      <header className="border-b border-ionized-blue/50 pb-3 mb-4">
-        <h3 className="text-xl font-bold text-ionized-blue">
-          Round {roundNumber} Results
+    <section
+      className={panel}
+      style={{ minWidth: 0 }}
+    >
+      <header
+        className={roundHeader}
+        style={{ minHeight: '65px' }}
+      >
+        <h3 className="
+          text-lg font-bold text-ionized-blue
+        ">
+          Results
         </h3>
 
-        <span className="text-xs text-metallic-grey">
-          Cumulative standings
+        <span className="
+          text-xs text-metallic-grey
+        ">
+          After Round {roundNumber}
         </span>
       </header>
 
       <div className="space-y-3">
         {pointGroups.map((points) => {
-          const ratio = points / (roundNumber * 3);
+          const ratio =
+            points / (roundNumber * 3);
 
-          const clusterStyle =
+          const color =
             ratio >= 2 / 3
-              ? 'border-green-400 bg-green-950/40'
+              ? '#4ade80'
               : ratio < 1 / 3
-              ? 'border-red-400 bg-red-950/40'
-              : 'border-starlight-white bg-gray-500/20';
+              ? '#f87171'
+              : '#94a3b8';
 
-          const pointStyle =
-            ratio >= 2 / 3
-              ? 'text-green-400'
-              : ratio < 1 / 3
-              ? 'text-red-400'
-              : 'text-starlight-white';
+          // Keep the strongest team first
+          // within each point group.
+
+          const groupTeams = [...groups[points]]
+            .sort(
+              (a, b) =>
+                ranks[a.code] - ranks[b.code]
+            );
 
           return (
             <div
               key={points}
-              className={`border rounded-lg overflow-hidden ${clusterStyle}`}
+              className="rounded-lg overflow-hidden"
+              style={{
+                border: `1px solid ${color}90`,
+                backgroundColor: `${color}08`,
+              }}
             >
               <div
-                className={`text-center text-xl font-bold py-2 border-b border-white/20 ${pointStyle}`}
+                className="
+                  text-center font-bold py-2
+                "
+                style={{
+                  color,
+                  borderBottom:
+                    `1px solid ${color}40`,
+                  backgroundColor: `${color}10`,
+                }}
               >
-                {points} {points === 1 ? 'Point' : 'Points'}
+                {points} {points === 1 ? 'Pt' : 'Pts'}
               </div>
 
-              <div className="p-2 space-y-2">
-                {groups[points].map((team) => (
+              <div className="
+                flex flex-wrap justify-center
+                gap-2 p-2
+              ">
+                {groupTeams.map((team) => (
                   <div
                     key={team.code}
-                    className={`
-                      flex items-center gap-2 p-1 rounded
+                    className="
                       transition-opacity duration-200
-                      ${
+                    "
+                    style={{
+                      opacity:
                         selectedTeam &&
                         selectedTeam !== team.code
-                          ? 'opacity-30'
-                          : ''
-                      }
-                      ${
-                        selectedTeam === team.code
-                          ? 'bg-ionized-blue/20 ring-1 ring-ionized-blue'
-                          : ''
-                      }
-                    `}
+                          ? 0.25
+                          : 1,
+                    }}
                   >
                     <TeamMark
                       code={team.code}
                       ranks={ranks}
+                      selected={
+                        selectedTeam === team.code
+                      }
+                      onClick={() =>
+                        toggleTeam(team.code)
+                      }
                     />
-
-                    <span className="text-xs break-words">
-                      {TEAM_NAMES[team.code]}
-                    </span>
                   </div>
                 ))}
               </div>
@@ -452,9 +794,97 @@ function RoundResults({ roundNumber, ranks, selectedTeam }) {
   );
 }
 
-// Main component
+// ============================================================
+// ROUND COLUMN
+// ============================================================
+
+function RoundColumn({
+  round,
+  ranks,
+  selectedTeam,
+  toggleTeam,
+}) {
+  const completed =
+    round.pairings.filter(isFinished).length;
+
+  const postSwiss =
+    round.number > SWISS_ROUND_COUNT;
+
+  // Matches are displayed from strongest
+  // combined matchup to weakest.
+
+  const sortedPairings = sortPairings(
+    round.pairings,
+    ranks
+  );
+
+  return (
+    <section
+      className={panel}
+      style={{ minWidth: 0 }}
+    >
+      <header
+        className={roundHeader}
+        style={{ minHeight: '65px' }}
+      >
+        <div className="
+          flex items-center justify-between gap-2
+        ">
+          <h3 className="
+            text-lg font-bold text-ionized-blue
+          ">
+            Round {round.number}
+          </h3>
+
+          <span className="
+            text-xs text-metallic-grey
+          ">
+            {completed}/{round.pairings.length}
+          </span>
+        </div>
+
+        <span className="
+          text-xs text-metallic-grey
+        ">
+          {postSwiss
+            ? 'Final + Bonus Round'
+            : completed === round.pairings.length
+            ? 'Complete'
+            : completed > 0
+            ? 'In Progress'
+            : 'Upcoming'}
+        </span>
+      </header>
+
+      <div className="space-y-3">
+        {sortedPairings.map((pairing) => (
+          <Matchup
+            key={`${pairing.left}-${pairing.right}`}
+            pairing={pairing}
+            ranks={ranks}
+            selectedTeam={selectedTeam}
+            toggleTeam={toggleTeam}
+            label={
+              postSwiss
+                ? isGrandFinal(pairing)
+                  ? 'Grand Final'
+                  : 'Bonus Round'
+                : null
+            }
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+// MAIN COMPONENT
+// ============================================================
+
 export default function SwissHistory() {
-  const [selectedTeam, setSelectedTeam] = useState('');
+  const [selectedTeam, setSelectedTeam] =
+    useState('');
 
   const standings = calculateStandings();
 
@@ -464,6 +894,12 @@ export default function SwissHistory() {
       index + 1,
     ])
   );
+
+  function toggleTeam(code) {
+    setSelectedTeam((previous) =>
+      previous === code ? '' : code
+    );
+  }
 
   const swissRounds = ROUNDS.filter(
     (round) => round.number <= SWISS_ROUND_COUNT
@@ -486,311 +922,285 @@ export default function SwissHistory() {
       m.right === selectedTeam
   );
 
-  const unevenMatches = teamMatches.filter(
-    (m) =>
-      matchupLevel(m.left, m.right, ranks).difference >= 4
-  ).length;
+  const teamStatistics = {
+    EVEN: 0,
+    UNEVEN: 0,
+    STOMP: 0,
+  };
+
+  teamMatches.forEach((m) => {
+    const level = matchupLevel(
+      m.left,
+      m.right,
+      ranks
+    );
+
+    teamStatistics[level.name]++;
+  });
 
   return (
     <section
-      className="text-starlight-white mb-10 space-y-6"
-      aria-label="Swiss tournament overview"
+      className="
+        text-starlight-white
+        mb-10 space-y-6
+      "
+      style={{ minWidth: 0 }}
     >
-      {/* Standings header */}
-      <div>
-        <h2 className={heading}>Standings</h2>
+      {/* ==========================================
+          STANDINGS
+          ========================================== */}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 mt-3 text-sm text-metallic-grey">
+      <div>
+        <h2 className={heading}>
+          Standings
+        </h2>
+
+        <div className="
+          flex flex-wrap items-center
+          justify-between gap-3 mt-3
+          text-sm text-metallic-grey
+        ">
           <span>
-            After {completedRounds} of {SWISS_ROUND_COUNT}{' '}
-            Swiss rounds · {standings.length} teams
+            After {completedRounds} of{' '}
+            {SWISS_ROUND_COUNT} Swiss rounds
+            · {standings.length} teams
           </span>
 
           <span>
-            {completedMatches} matches complete ·{' '}
-            {allMatches.length - completedMatches} pending
+            {completedMatches} matches complete
+            · {allMatches.length - completedMatches} pending
           </span>
         </div>
 
-        <div
-          className="h-2 rounded-full bg-space-dark border border-ionized-blue/60 mt-3 overflow-hidden"
-          role="progressbar"
-          aria-label="Swiss round progress"
-          aria-valuemin={0}
-          aria-valuemax={SWISS_ROUND_COUNT}
-          aria-valuenow={completedRounds}
-        >
+        {/* Swiss round progress bar */}
+
+        <div className="
+          h-2 rounded-full bg-space-dark
+          border border-ionized-blue/60
+          mt-3 overflow-hidden
+        ">
           <div
             className="h-full bg-ionized-blue"
             style={{
               width: `${
-                (completedRounds / SWISS_ROUND_COUNT) * 100
+                (completedRounds /
+                  SWISS_ROUND_COUNT) *
+                100
               }%`,
             }}
           />
         </div>
       </div>
 
-      {/* Leaderboard */}
-      <div className={`${panel} overflow-x-auto`}>
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span className="text-sm text-metallic-grey">
-            Select a team to highlight its matches below.
-          </span>
+      <StandingsTable
+        standings={standings}
+        ranks={ranks}
+        selectedTeam={selectedTeam}
+        toggleTeam={toggleTeam}
+      />
 
-          <span className="flex items-center gap-2 text-xs text-metallic-grey">
-            HOT
-            <span
-              className="inline-block rounded"
-              style={{
-                width: 96,
-                height: 6,
-                background: `linear-gradient(90deg, ${RANK_COLORS.join(
-                  ','
-                )})`,
-              }}
-            />
-            COLD
-          </span>
-        </div>
+      {/* ==========================================
+          SWISS TOURNAMENT PROGRESS
+          ========================================== */}
 
-        <table className="w-full text-left text-sm min-w-[540px]">
-          <thead className="text-metallic-grey border-b border-metallic-grey">
-            <tr>
-              <th scope="col" className="p-2">
-                Rank / Team
-              </th>
-
-              <th scope="col" className="p-2 text-center">
-                W–L–D
-              </th>
-
-              <th scope="col" className="p-2 text-right">
-                OMW
-              </th>
-
-              <th scope="col" className="p-2 text-right">
-                Points
-              </th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {standings.map((team, index) => (
-              <tr
-                key={team.code}
-                className={`
-                  border-b border-metallic-grey/30
-                  ${
-                    selectedTeam === team.code
-                      ? 'bg-ionized-blue/20'
-                      : ''
-                  }
-                `}
-              >
-                <td className="p-2">
-                  <button
-                    type="button"
-                    aria-pressed={selectedTeam === team.code}
-                    onClick={() =>
-                      setSelectedTeam(
-                        selectedTeam === team.code
-                          ? ''
-                          : team.code
-                      )
-                    }
-                    className="flex items-center gap-2 text-left w-full hover:text-ionized-blue focus-visible:outline focus-visible:outline-ionized-blue rounded"
-                  >
-                    <span
-                      className="font-bold w-6 text-center"
-                      style={{ color: RANK_COLORS[index] }}
-                    >
-                      {index + 1}
-                    </span>
-
-                    <TeamMark
-                      code={team.code}
-                      ranks={ranks}
-                    />
-
-                    <span className="font-medium">
-                      {TEAM_NAMES[team.code]}
-                    </span>
-                  </button>
-                </td>
-
-                <td className="p-2 text-center whitespace-nowrap">
-                  {team.wins}–{team.losses}–{team.draws}
-                </td>
-
-                <td className="p-2 text-right whitespace-nowrap">
-                  {percent(team.omw)}
-                </td>
-
-                <td className="p-2 text-right">
-                  <span className="inline-block bg-ionized-blue text-space-dark px-3 py-1 rounded-full font-bold">
-                    {team.points}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <p className="text-xs text-metallic-grey mt-3">
-          OMW uses a 33.33% minimum opponent match-win
-          percentage. Exact points/OMW ties retain the
-          supplied display order.
-        </p>
-      </div>
-
-      {/* Swiss progress header */}
       <div>
         <h2 className={heading}>
           Swiss Tournament Progress
         </h2>
 
-        <div className="flex flex-wrap items-end justify-between gap-4 mt-4">
+        <div className="
+          flex flex-wrap items-end
+          justify-between gap-4 mt-4
+        ">
           <div>
-            <p className="text-sm text-metallic-grey mb-2">
-              Matchup analysis by rank after Round{' '}
-              {completedRounds}
+            <p className="
+              text-sm text-metallic-grey mb-2
+            ">
+              Matchups ordered by combined team strength
             </p>
 
-            <div className="flex flex-wrap gap-3 text-xs font-bold">
-              <span className="text-green-400">
+            <div className="
+              flex flex-wrap gap-4
+              text-xs font-bold
+            ">
+              <span style={{ color: '#4ade80' }}>
                 EVEN · Δ 0–3
               </span>
 
-              <span className="text-yellow-400">
+              <span style={{ color: '#facc15' }}>
                 UNEVEN · Δ 4
               </span>
 
-              <span className="text-red-400">
+              <span style={{ color: '#f87171' }}>
                 STOMP · Δ 5+
               </span>
             </div>
           </div>
 
-          {/* Team selection */}
-          <div className="flex flex-wrap items-end gap-3">
-            <label className="flex flex-col gap-1 text-sm">
-              <span className="text-metallic-grey">
-                Highlight team
-              </span>
+          {/* Team filter */}
 
-              <select
-                value={selectedTeam}
-                onChange={(event) =>
-                  setSelectedTeam(event.target.value)
-                }
-                className="bg-space-dark text-starlight-white border border-ionized-blue rounded p-2 max-w-full"
-              >
-                <option value="">All teams</option>
+          <div className="
+            flex flex-wrap items-center gap-3
+          ">
+            <select
+              value={selectedTeam}
+              onChange={(event) =>
+                setSelectedTeam(event.target.value)
+              }
+              className="
+                bg-space-dark text-starlight-white
+                border border-ionized-blue
+                rounded p-2
+              "
+            >
+              <option value="">
+                All teams
+              </option>
 
-                {standings.map((team) => (
-                  <option
-                    value={team.code}
-                    key={team.code}
-                  >
-                    #{ranks[team.code]} ·{' '}
-                    {TEAM_NAMES[team.code]}
-                  </option>
-                ))}
-              </select>
-            </label>
+              {standings.map((team) => (
+                <option
+                  key={team.code}
+                  value={team.code}
+                >
+                  #{ranks[team.code]} ·{' '}
+                  {TEAM_NAMES[team.code]}
+                </option>
+              ))}
+            </select>
 
             {selectedTeam && (
-              <div
-                className="text-sm text-metallic-grey"
-                aria-live="polite"
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedTeam('')
+                }
+                className="
+                  border border-ionized-blue
+                  text-ionized-blue
+                  rounded px-3 py-2
+                  text-sm
+                "
               >
-                <strong className="text-starlight-white">
-                  {teamMatches.length}
-                </strong>{' '}
-                pairings ·{' '}
-
-                <strong className="text-starlight-white">
-                  {unevenMatches}
-                </strong>{' '}
-                uneven / stomp
-              </div>
+                Clear selection
+              </button>
             )}
           </div>
         </div>
 
-        <p className="text-xs text-metallic-grey mt-3">
-          Δ is the absolute gap between Swiss ranking
-          positions, not a prediction or a measure of the
-          actual game score. Pending matches are included
-          in the highlight totals.
-        </p>
-      </div>
+        {/* Selected team statistics */}
 
-      {/* Tournament rounds */}
-      <div className="swiss-rounds-grid">
-        {ROUNDS.map((round) => {
-          const completed =
-            round.pairings.filter(isFinished).length;
+        {selectedTeam && (
+          <div className="
+            bg-space-dark
+            border border-ionized-blue/60
+            rounded-lg p-3 mt-4
+          ">
+            <div className="
+              flex flex-wrap items-center
+              justify-between gap-3
+            ">
+              <div className="
+                flex items-center gap-3
+              ">
+                <TeamMark
+                  code={selectedTeam}
+                  ranks={ranks}
+                  selected={true}
+                  onClick={() =>
+                    toggleTeam(selectedTeam)
+                  }
+                />
 
-          const postSwiss =
-            round.number > SWISS_ROUND_COUNT;
-
-          return (
-            <section
-              key={round.number}
-              className={panel}
-            >
-              <header className="flex justify-between gap-3 items-center border-b border-ionized-blue/50 pb-3 mb-4">
-                <div>
-                  <h3 className="text-xl font-bold text-ionized-blue">
-                    Round {round.number}
-                  </h3>
-
-                  {postSwiss && (
-                    <span className="text-xs text-metallic-grey">
-                      Grand Final + Bonus Round
-                    </span>
-                  )}
-                </div>
-
-                <div className="text-right text-xs">
-                  <div className="font-bold text-starlight-white">
-                    {completed === round.pairings.length
-                      ? 'COMPLETE'
-                      : completed
-                      ? 'IN PROGRESS'
-                      : 'NEXT UP'}
-                  </div>
-
-                  <div className="text-metallic-grey">
-                    {completed} / {round.pairings.length}{' '}
-                    matches
-                  </div>
-                </div>
-              </header>
-
-              <div className="space-y-3">
-                {round.pairings.map((pairing, index) => (
-                  <Matchup
-                    key={`${pairing.left}-${pairing.right}`}
-                    pairing={pairing}
-                    ranks={ranks}
-                    selectedTeam={selectedTeam}
-                    label={
-                      postSwiss
-                        ? index === 0
-                          ? 'Grand Final'
-                          : 'Bonus Round'
-                        : null
-                    }
-                  />
-                ))}
+                <strong>
+                  {TEAM_NAMES[selectedTeam]}
+                </strong>
               </div>
-            </section>
-          );
-        })}
+
+              <div className="
+                flex flex-wrap gap-4 text-sm
+              ">
+                <span>
+                  {teamMatches.length} Matches
+                </span>
+
+                <span style={{ color: '#4ade80' }}>
+                  {teamStatistics.EVEN} Even
+                </span>
+
+                <span style={{ color: '#facc15' }}>
+                  {teamStatistics.UNEVEN} Uneven
+                </span>
+
+                <span style={{ color: '#f87171' }}>
+                  {teamStatistics.STOMP} Stomp
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* ==========================================
+          HORIZONTAL TOURNAMENT HISTORY
+
+          R1 | Results | R2 | Results | R3 |
+          Results | R4 | Results | R5
+          ========================================== */}
+
+      <div
+        className="swiss-rounds-grid"
+        style={{
+          display: 'grid',
+
+          gridTemplateColumns:
+            'repeat(4, minmax(185px, 1.5fr) ' +
+            'minmax(115px, 1fr)) ' +
+            'minmax(185px, 1.5fr)',
+
+          gap: '12px',
+          alignItems: 'start',
+          overflowX: 'auto',
+          width: '100%',
+          maxWidth: '100%',
+          paddingBottom: '16px',
+          scrollbarWidth: 'thin',
+          scrollbarColor:
+            '#38bdf8 rgba(15, 23, 42, 0.75)',
+        }}
+      >
+        {ROUNDS.map((round) => (
+          <React.Fragment key={round.number}>
+            <RoundColumn
+              round={round}
+              ranks={ranks}
+              selectedTeam={selectedTeam}
+              toggleTeam={toggleTeam}
+            />
+
+            {round.number <= SWISS_ROUND_COUNT && (
+              <RoundResults
+                roundNumber={round.number}
+                ranks={ranks}
+                selectedTeam={selectedTeam}
+                toggleTeam={toggleTeam}
+              />
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+
+      {/* Explanation */}
+
+      <p className="
+        text-xs text-metallic-grey
+      ">
+        Team strength is based on the overall Swiss
+        standings. Matchups are sorted by the sum of
+        both teams' ranks. Δ represents the difference
+        between their ranks, not the actual match score.
+        Round 5 is excluded from Swiss qualification
+        standings.
+      </p>
     </section>
   );
 }

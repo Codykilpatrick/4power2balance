@@ -351,6 +351,107 @@ function Matchup({ pairing, ranks, selectedTeam, label }) {
   );
 }
 
+function RoundResults({ roundNumber, ranks, selectedTeam }) {
+  const roundStandings = calculateStandings(
+    ROUNDS.filter(
+      (round) => round.number <= roundNumber
+    )
+  );
+
+  const groups = {};
+
+  roundStandings.forEach((team) => {
+    if (!groups[team.points]) {
+      groups[team.points] = [];
+    }
+
+    groups[team.points].push(team);
+  });
+
+  const pointGroups = Object.keys(groups)
+    .map(Number)
+    .sort((a, b) => b - a);
+
+  return (
+    <section className={panel}>
+      <header className="border-b border-ionized-blue/50 pb-3 mb-4">
+        <h3 className="text-xl font-bold text-ionized-blue">
+          Round {roundNumber} Results
+        </h3>
+
+        <span className="text-xs text-metallic-grey">
+          Cumulative standings
+        </span>
+      </header>
+
+      <div className="space-y-3">
+        {pointGroups.map((points) => {
+          const ratio = points / (roundNumber * 3);
+
+          const clusterStyle =
+            ratio >= 2 / 3
+              ? 'border-green-400 bg-green-950/40'
+              : ratio < 1 / 3
+              ? 'border-red-400 bg-red-950/40'
+              : 'border-starlight-white bg-gray-500/20';
+
+          const pointStyle =
+            ratio >= 2 / 3
+              ? 'text-green-400'
+              : ratio < 1 / 3
+              ? 'text-red-400'
+              : 'text-starlight-white';
+
+          return (
+            <div
+              key={points}
+              className={`border rounded-lg overflow-hidden ${clusterStyle}`}
+            >
+              <div
+                className={`text-center text-xl font-bold py-2 border-b border-white/20 ${pointStyle}`}
+              >
+                {points} {points === 1 ? 'Point' : 'Points'}
+              </div>
+
+              <div className="p-2 space-y-2">
+                {groups[points].map((team) => (
+                  <div
+                    key={team.code}
+                    className={`
+                      flex items-center gap-2 p-1 rounded
+                      transition-opacity duration-200
+                      ${
+                        selectedTeam &&
+                        selectedTeam !== team.code
+                          ? 'opacity-30'
+                          : ''
+                      }
+                      ${
+                        selectedTeam === team.code
+                          ? 'bg-ionized-blue/20 ring-1 ring-ionized-blue'
+                          : ''
+                      }
+                    `}
+                  >
+                    <TeamMark
+                      code={team.code}
+                      ranks={ranks}
+                    />
+
+                    <span className="text-xs break-words">
+                      {TEAM_NAMES[team.code]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 // Main component
 export default function SwissHistory() {
   const [selectedTeam, setSelectedTeam] = useState('');

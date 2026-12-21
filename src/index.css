@@ -1005,3 +1005,28 @@
   }
 
 }
+.team-description {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.player-quote {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  color: #bae6fd;
+  background: rgba(10, 18, 33, 0.75);
+  border-top: 1px solid rgba(56, 189, 248, 0.35);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .player-quote {
+    font-size: 14px;
+    padding: 8px;
+  }
+}

@@ -316,13 +316,13 @@ export default function TeamProfile({ teamName }) {
 
 
   // ==========================================================
-  // FIND TEAM PROFILE
-  // ==========================================================
+// FIND TEAM PROFILE
+// ==========================================================
 
-  const profile = findProfile(
-    teamProfiles,
-    team.name
-  );
+const profile = findProfile(
+  teamProfiles,
+  team.name
+);
 
 
   // ==========================================================

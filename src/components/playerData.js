@@ -80,7 +80,7 @@ const playerData = [
   { name: 'Sel de Guérande', EP: 0, matchesPlayed: 0, wins: 0, currentTeam: 'Fixed or Random' },
   
   { name: 'Air', EP: 42, matchesPlayed: 4, wins: 1, currentTeam: 'ThirdFeather' },
-  { name: 'aqua995', EP: 76, matchesPlayed: 4, wins: 1, currentTeam: 'ThirdFeather' },
+  { name: 'aqua995', EP: 76, matchesPlayed: 4, wins: 1, currentTeam: 'ThirdFeather', quote: 'gl hf' },
   { name: 'Fellingus', EP: 73, matchesPlayed: 3, wins: 1, currentTeam: 'ThirdFeather' },
 
   

@@ -109,6 +109,8 @@ function TeamDescription({ team, profile }) {
   return (
     <div className="profile-description">
 
+      {/* TEAM NAME AND EP */}
+
       <div className="profile-team-header">
 
         <h1 className="profile-team-title">
@@ -121,7 +123,11 @@ function TeamDescription({ team, profile }) {
 
       </div>
 
+      {/* DIVIDER */}
+
       <div className="profile-description-divider" />
+
+      {/* TEAM DESCRIPTION */}
 
       <p className="profile-description-text">
         {description}
@@ -140,26 +146,23 @@ function PlayerCard({ player }) {
 
   const [loadedSrc, setLoadedSrc] = useState(null);
 
+
   // ==========================================================
   // EMPTY PLAYER SLOT
   // ==========================================================
 
   if (!player) {
     return (
-      <div className="profile-player-wrapper">
+      <div className="profile-player-card">
 
-        <div className="profile-player-card">
+        <div className="profile-placeholder empty-player-slot">
 
-          <div className="profile-placeholder empty-player-slot">
+          <div className="empty-slot-symbol">
+            +
+          </div>
 
-            <div className="empty-slot-symbol">
-              +
-            </div>
-
-            <div className="empty-slot-text">
-              Open Slot
-            </div>
-
+          <div className="empty-slot-text">
+            Open Slot
           </div>
 
         </div>
@@ -194,69 +197,73 @@ function PlayerCard({ player }) {
 
 
   // ==========================================================
-  // PLAYER CARD AND QUOTE
+  // RENDER PLAYER CARD
   // ==========================================================
 
   return (
-    <div className="profile-player-wrapper">
+    <div className="profile-player-card">
 
-      <div className="profile-player-card">
+      {/* UPLOADED PLAYER ARTWORK */}
 
-        {/* UPLOADED PLAYER ARTWORK */}
-
-        {profile.card && (
-          <img
-            src={profile.card}
-            alt={player.name}
-            className="profile-image"
-            onLoad={() => setLoadedSrc(profile.card)}
-            onError={() => setLoadedSrc(null)}
-            style={{
-              opacity: imageLoaded ? 1 : 0
-            }}
-          />
-        )}
-
-        {/* AUTOMATIC PLAYER PLACEHOLDER */}
-
-        {!imageLoaded && (
-          <div className="profile-placeholder player-placeholder">
-
-            <div className="player-placeholder-symbol">
-              4P2B
-            </div>
-
-          </div>
-        )}
-
-        {/* PERMANENT PLAYER NAME AND EP */}
-
-        <div
-          className="placeholder-player-name"
+      {profile.card && (
+        <img
+          src={profile.card}
+          alt={player.name}
+          className="profile-image"
+          onLoad={() => setLoadedSrc(profile.card)}
+          onError={() => setLoadedSrc(null)}
           style={{
-            opacity: imageLoaded ? 0.8 : 1
+            opacity: imageLoaded ? 1 : 0
           }}
-        >
+        />
+      )}
 
-          <div className="profile-player-name-text">
-            {player.name}
-          </div>
 
-          <div className="profile-player-ep">
-            {player.EP ?? 0} EP
+      {/* AUTOMATIC PLAYER PLACEHOLDER */}
+
+      {!imageLoaded && (
+        <div className="profile-placeholder player-placeholder">
+
+          <div className="player-placeholder-symbol">
+            4P2B
           </div>
 
         </div>
+      )}
+
+
+      {/* PERMANENT PLAYER INFORMATION OVERLAY */}
+
+      <div
+        className="placeholder-player-name"
+        style={{
+          opacity: imageLoaded ? 0.8 : 1
+        }}
+      >
+
+        {/* PLAYER NAME */}
+
+        <div className="profile-player-name-text">
+          {player.name}
+        </div>
+
+
+        {/* PLAYER EP */}
+
+        <div className="profile-player-ep">
+          {player.EP ?? 0} EP
+        </div>
+
+
+        {/* OPTIONAL PLAYER QUOTE */}
+
+        {quote && (
+          <div className="profile-player-quote">
+            “{quote}”
+          </div>
+        )}
 
       </div>
-
-      {/* OPTIONAL PLAYER QUOTE */}
-
-      {quote && (
-        <blockquote className="profile-player-quote">
-          “{quote}”
-        </blockquote>
-      )}
 
     </div>
   );
@@ -268,6 +275,7 @@ function PlayerCard({ player }) {
 // ============================================================
 
 export default function TeamProfile({ teamName }) {
+
 
   // ==========================================================
   // FIND TEAM
@@ -290,7 +298,7 @@ export default function TeamProfile({ teamName }) {
 
 
   // ==========================================================
-  // UNKNOWN TEAM
+  // HANDLE UNKNOWN TEAMS
   // ==========================================================
 
   if (!team) {
@@ -356,12 +364,17 @@ export default function TeamProfile({ teamName }) {
   return (
     <main className="profile-page">
 
+      {/* BACK BUTTON */}
+
       <a
         href={backUrl.href}
         className="profile-back-button"
       >
         ← Back to Tournament
       </a>
+
+
+      {/* TEAM PROFILE GRID */}
 
       <div className="team-profile-grid">
 
@@ -372,6 +385,7 @@ export default function TeamProfile({ teamName }) {
           profile={profile}
         />
 
+
         {/* TEAM DESCRIPTION AND TEAM EP */}
 
         <TeamDescription
@@ -379,7 +393,8 @@ export default function TeamProfile({ teamName }) {
           profile={profile}
         />
 
-        {/* PLAYER CARDS AND OPTIONAL QUOTES */}
+
+        {/* PLAYER CARDS */}
 
         {playerSlots.map((player, index) => (
 

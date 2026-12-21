@@ -39,7 +39,7 @@ const playerData = [
   },
   {
     name: "davy",
-    EP: 103,
+    EP: 143,
     matchesPlayed: 4,
     wins: 2,
     currentTeam: "Dad FPS & The Dial-Up kid",
@@ -48,7 +48,7 @@ const playerData = [
   },
   {
     name: "Koi",
-    EP: 103,
+    EP: 143,
     matchesPlayed: 4,
     wins: 2,
     currentTeam: "Dad FPS & The Dial-Up kid",
@@ -57,7 +57,7 @@ const playerData = [
   },
   {
     name: "Fuzzy",
-    EP: 0,
+    EP: 40,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "Dad FPS & The Dial-Up kid",
@@ -66,7 +66,7 @@ const playerData = [
   },
   {
     name: "AceFaxon",
-    EP: 3,
+    EP: 43,
     matchesPlayed: 1,
     wins: 0,
     currentTeam: "Dad FPS & The Dial-Up kid",
@@ -192,7 +192,7 @@ const playerData = [
   },
   {
     name: "Avezearth",
-    EP: 40,
+    EP: 89,
     matchesPlayed: 3,
     wins: 2,
     currentTeam: "Deadly Alliance",
@@ -201,7 +201,7 @@ const playerData = [
   },
   {
     name: "pakss",
-    EP: 6,
+    EP: 55,
     matchesPlayed: 3,
     wins: 0,
     currentTeam: "Deadly Alliance",
@@ -210,7 +210,7 @@ const playerData = [
   },
   {
     name: "Fenix盛",
-    EP: 54,
+    EP: 103,
     matchesPlayed: 4,
     wins: 1,
     currentTeam: "Deadly Alliance",
@@ -291,7 +291,7 @@ const playerData = [
   },
   {
     name: "dannyvye.com",
-    EP: 44,
+    EP: 65,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "Fleet CMD",
@@ -300,7 +300,7 @@ const playerData = [
   },
   {
     name: "Garren",
-    EP: 0,
+    EP: 21,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "Fleet CMD",
@@ -345,7 +345,7 @@ const playerData = [
   },
   {
     name: "CCC小白",
-    EP: 19,
+    EP: 47,
     matchesPlayed: 4,
     wins: 3,
     currentTeam: "Shield and Spear",
@@ -354,7 +354,7 @@ const playerData = [
   },
   {
     name: "kabianmazorca",
-    EP: 6,
+    EP: 34,
     matchesPlayed: 3,
     wins: 0,
     currentTeam: "Shield and Spear",
@@ -363,7 +363,7 @@ const playerData = [
   },
   {
     name: "Flow",
-    EP: 0,
+    EP: 28,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "Shield and Spear",
@@ -372,7 +372,7 @@ const playerData = [
   },
   {
     name: "Laochra",
-    EP: 0,
+    EP: 28,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "Shield and Spear",
@@ -426,7 +426,7 @@ const playerData = [
   },
   {
     name: "DrTechman42",
-    EP: 35,
+    EP: 57,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "Missile knows where it isnt",
@@ -435,7 +435,7 @@ const playerData = [
   },
   {
     name: "Yuki",
-    EP: 35,
+    EP: 57,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "Missile knows where it isnt",
@@ -444,7 +444,7 @@ const playerData = [
   },
   {
     name: "MisterAG",
-    EP: 10,
+    EP: 23,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "NauseousEmoji",
@@ -453,7 +453,7 @@ const playerData = [
   },
   {
     name: "remora-cesarean",
-    EP: 10,
+    EP: 23,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "NauseousEmoji",
@@ -462,7 +462,7 @@ const playerData = [
   },
   {
     name: "Stangdank",
-    EP: 0,
+    EP: 14,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "Fixed or Random",
@@ -471,7 +471,7 @@ const playerData = [
   },
   {
     name: "Sel de Guérande",
-    EP: 0,
+    EP: 14,
     matchesPlayed: 0,
     wins: 0,
     currentTeam: "Fixed or Random",
@@ -480,7 +480,7 @@ const playerData = [
   },
   {
     name: "Air",
-    EP: 42,
+    EP: 57,
     matchesPlayed: 4,
     wins: 1,
     currentTeam: "ThirdFeather",
@@ -489,7 +489,7 @@ const playerData = [
   },
   {
     name: "aqua995",
-    EP: 76,
+    EP: 91,
     matchesPlayed: 4,
     wins: 1,
     currentTeam: "ThirdFeather",
@@ -498,7 +498,7 @@ const playerData = [
   },
   {
     name: "Fellingus",
-    EP: 73,
+    EP: 88,
     matchesPlayed: 3,
     wins: 1,
     currentTeam: "ThirdFeather",

@@ -2,8 +2,8 @@
 import React, { useState } from 'react';
 
 const TEAM_NAMES = {
-  DD: 'Dad FPS & The Dial-Up kid',
   DA: 'Deadly Alliance',
+  DD: 'Dad FPS & The Dial-Up kid',
   SS: 'Shield and Spear',
   MK: 'Missile knows where it isnt',
   FC: 'Fleet CMD',
@@ -13,7 +13,7 @@ const TEAM_NAMES = {
 };
 
 const TEAM_ORDER = [
-  'DD', 'DA', 'SS', 'MK', 'FC', 'FR', '3F', 'NE'
+  'DA', 'DD', 'SS', 'MK', 'FC', 'FR', '3F', 'NE'
 ];
 
 const COLORS = [

@@ -179,7 +179,7 @@ const teamData = [
   {
     name: 'Fleet CMD',
     code: 'FC',
-    EP: 46,
+    EP: 67,
     points: 9,
     currentPair: 1,
     matchTime: 'Fleet CMD won',
@@ -190,7 +190,7 @@ const teamData = [
   {
     name: 'ThirdFeather',
     code: '3F',
-    EP: 76,
+    EP: 91,
     points: 3,
     currentPair: 2,
     matchTime: 'Missile knows where it isnt won',
@@ -201,7 +201,7 @@ const teamData = [
   {
     name: 'NauseousEmoji',
     code: 'NE',
-    EP: 10,
+    EP: 23,
     points: 1,
     currentPair: 1,
     matchTime: 'Fleet CMD won',
@@ -212,7 +212,7 @@ const teamData = [
   {
     name: 'Deadly Alliance',
     code: 'DA',
-    EP: 0,
+    EP: 49,
     points: 12,
     currentPair: 3,
     matchTime: 'Deadly Alliance won',
@@ -223,7 +223,7 @@ const teamData = [
   {
     name: 'Shield and Spear',
     code: 'SS',
-    EP: 0,
+    EP: 28,
     points: 9,
     currentPair: 4,
     matchTime: 'Shield and Spear won',
@@ -234,7 +234,7 @@ const teamData = [
   {
     name: 'Fixed or Random',
     code: 'FR',
-    EP: 0,
+    EP: 14,
     points: 4,
     currentPair: 4,
     matchTime: 'Shield and Spear won',
@@ -245,7 +245,7 @@ const teamData = [
   {
     name: 'Dad FPS & The Dial-Up kid',
     code: 'DD',
-    EP: 89,
+    EP: 129,
     points: 12,
     currentPair: 3,
     matchTime: 'Deadly Alliance won',
@@ -256,7 +256,7 @@ const teamData = [
   {
     name: 'Missile knows where it isnt',
     code: 'MK',
-    EP: 35,
+    EP: 22,
     points: 9,
     currentPair: 2,
     matchTime: 'Missile knows where it isnt won',

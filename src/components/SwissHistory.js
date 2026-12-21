@@ -148,9 +148,7 @@ function calculateStandings(roundCount) {
         (sum, opponentCode) => {
           const opponent = teams[opponentCode];
 
-          return sum + Math.max(
-            1 / 3,
-            opponent.points / (3 * opponent.played)
+          return sum + opponent.points / (3 * opponent.played)
           );
         },
         0

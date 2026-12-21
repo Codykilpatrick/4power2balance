@@ -99,9 +99,17 @@ function TeamDescription({ team, profile }) {
   return (
     <div className="profile-description">
 
-      <h1 className="profile-team-title">
-        {team.name}
-      </h1>
+      <div className="profile-team-header">
+
+        <h1 className="profile-team-title">
+          {team.name}
+        </h1>
+
+        <div className="profile-team-ep">
+          {team.EP ?? 0} EP
+        </div>
+
+      </div>
 
       <div className="profile-description-divider" />
 
@@ -185,7 +193,7 @@ function PlayerCard({ player }) {
         </div>
       )}
 
-      {/* Permanent player name overlay */}
+      {/* Permanent player name and EP overlay */}
 
       <div
         className="placeholder-player-name"
@@ -193,7 +201,15 @@ function PlayerCard({ player }) {
           opacity: imageLoaded ? 0.8 : 1
         }}
       >
-        {player.name}
+
+        <div className="profile-player-name-text">
+          {player.name}
+        </div>
+
+        <div className="profile-player-ep">
+          {player.EP ?? 0} EP
+        </div>
+
       </div>
 
     </div>
@@ -207,15 +223,11 @@ function PlayerCard({ player }) {
 
 export default function TeamProfile({ teamName }) {
 
-  // Find team by name
-
   const team = teamData.find(
     entry =>
       normalizeName(entry.name) ===
       normalizeName(teamName)
   );
-
-  // Generate return URL
 
   const backUrl = new URL(window.location.href);
 
@@ -242,14 +254,14 @@ export default function TeamProfile({ teamName }) {
     );
   }
 
-  // Find optional team profile
+  // Find team profile
 
   const profile = findProfile(
     teamProfiles,
     team.name
   );
 
-  // Find all players belonging to this team
+  // Find associated players
 
   const players = playerData.filter(
     player =>
@@ -257,8 +269,7 @@ export default function TeamProfile({ teamName }) {
       normalizeName(team.name)
   );
 
-  // Always display at least four player slots.
-  // Additional players create another row.
+  // Minimum of four player slots
 
   const slotCount = Math.max(
     4,
@@ -273,16 +284,12 @@ export default function TeamProfile({ teamName }) {
   return (
     <main className="profile-page">
 
-      {/* BACK TO TOURNAMENT */}
-
       <a
         href={backUrl.href}
         className="profile-back-button"
       >
         ← Back to Tournament
       </a>
-
-      {/* TEAM PROFILE GRID */}
 
       <div className="team-profile-grid">
 
@@ -293,7 +300,7 @@ export default function TeamProfile({ teamName }) {
           profile={profile}
         />
 
-        {/* TEAM DESCRIPTION */}
+        {/* TEAM DESCRIPTION AND EP */}
 
         <TeamDescription
           team={team}

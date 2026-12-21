@@ -1,16 +1,12 @@
 
+
 import React, { useState } from 'react';
 
-const TEAM_NAMES = {
-  DA: 'Deadly Alliance',
-  DD: 'Dad FPS & The Dial-Up kid',
-  SS: 'Shield and Spear',
-  MK: 'Missile knows where it isnt',
-  FC: 'Fleet CMD',
-  FR: 'Fixed or Random',
-  '3F': 'ThirdFeather',
-  NE: 'NauseousEmoji',
-};
+import teamData from './teamData';
+
+const TEAM_NAMES = Object.fromEntries(
+  teamData.filter(team => team.code).map(team => [team.code, team.name])
+);
 
 const TEAM_ORDER = [
   'DA', 'DD', 'SS', 'MK', 'FC', 'FR', '3F', 'NE'

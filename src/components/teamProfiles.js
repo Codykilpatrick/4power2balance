@@ -3,7 +3,7 @@
 export const teamProfiles = {
 
   'ThirdFeather': {
-    description: '',
+    description: 'This is the team from aqua, the organizer of the tournament.',
     logo: '/profiles/teams/thirdfeather.png'
   },
 

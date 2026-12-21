@@ -1,6 +1,25 @@
+
 import React from 'react';
 import teamData from './teamData';
 import playerData from './playerData';
+
+import TeamLink from './TeamLink';
+
+const teamNames = new Map(
+  teamData.map(team => [team.name.normalize('NFC').trim().toLowerCase(), team.name])
+);
+
+function TeamName({ name }) {
+  const match = teamNames.get((name || '').normalize('NFC').trim().toLowerCase());
+  if (!match) return name || '-';
+
+  return (
+    <TeamLink
+      name={match}
+      className="underline underline-offset-4 hover:text-ionized-blue focus-visible:text-ionized-blue"
+    />
+  );
+}
 
 const Leaderboard = () => {
   // Sort teams and players by EP (descending)
@@ -30,7 +49,7 @@ const Leaderboard = () => {
                 {/* Team Name and EP */}
                 <div className="flex justify-between items-center mb-4">
                   <div className="text-starlight-white text-2xl font-semibold">
-                    {index + 1}. {team.name}
+                    {index + 1}. <TeamName name={team.name} />
                   </div>
                   <div className="bg-ionized-blue text-space-dark px-4 py-2 rounded-full font-bold">
                     {team.EP} EP
@@ -78,7 +97,7 @@ const Leaderboard = () => {
                     {/* Player Name, Team, and EP */}
                     <div className="text-starlight-white text-base">
                       {(columnIndex * 10) + index + 1}. {player.name}
-                      <span className="text-sm text-metallic-grey"> ({player.currentTeam})</span>
+                      <span className="text-sm text-metallic-grey"> (<TeamName name={player.currentTeam} />)</span>
                     </div>
                     <div className="bg-ionized-blue text-space-dark px-2 py-1 rounded-full text-sm font-semibold">
                       {player.EP} EP
@@ -94,3 +113,4 @@ const Leaderboard = () => {
 };
 
 export default Leaderboard;
+

@@ -78,7 +78,7 @@ const ROUNDS = [
   ]
 ];
 
-const SWISS_ROUNDS = 4;
+const SWISS_ROUNDS = 5;
 
 const finished = m =>
   Number.isFinite(m.leftScore) &&

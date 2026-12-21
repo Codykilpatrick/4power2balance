@@ -58,3 +58,405 @@
   background: rgba(15, 23, 42, 0.75);
   border-radius: 999px;
 }
+
+/* ============================================================
+   4P2B TEAM PROFILES
+   ============================================================ */
+
+.profile-page {
+  width: 100%;
+  max-width: 1512px;
+
+  margin: 0 auto;
+  padding: 0;
+
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.team-profile-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.team-profile-link:hover {
+  color: #38bdf8;
+}
+
+.profile-back-button {
+  display: inline-block;
+
+  margin: 16px 0;
+  padding: 10px 18px;
+
+  color: #38bdf8;
+  background: rgba(15, 23, 42, 0.9);
+
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 6px;
+
+  font-weight: bold;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.profile-back-button:hover {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.2);
+}
+
+
+/* ============================================================
+   MAIN GRID
+   ============================================================ */
+
+.team-profile-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  width: 100%;
+  max-width: 1512px;
+
+  gap: 0;
+
+  margin: 0 auto;
+
+  align-items: start;
+}
+
+
+/* ============================================================
+   TEAM LOGO
+   ============================================================ */
+
+.profile-logo {
+  grid-column: span 2;
+
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  background: #0a1221;
+}
+
+
+/* ============================================================
+   TEAM DESCRIPTION
+   ============================================================ */
+
+.profile-description {
+  grid-column: span 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  padding: clamp(16px, 3vw, 48px);
+
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      135deg,
+      #111f32,
+      #0a1221
+    );
+
+  border: 1px solid rgba(56, 189, 248, 0.25);
+
+  overflow-wrap: anywhere;
+}
+
+.profile-team-title {
+  margin: 0;
+
+  font-size: clamp(22px, 2.5vw, 42px);
+  font-weight: 700;
+
+  line-height: 1.15;
+
+  color: #38bdf8;
+}
+
+.profile-description-divider {
+  width: 80px;
+  height: 2px;
+
+  margin: 20px 0;
+
+  background: #38bdf8;
+}
+
+.profile-description-text {
+  margin: 0;
+
+  color: #cbd5e1;
+
+  font-size: clamp(14px, 1.15vw, 20px);
+  line-height: 1.6;
+
+  white-space: pre-line;
+}
+
+
+/* ============================================================
+   PLAYER CARDS
+   ============================================================ */
+
+.profile-player-card {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 9 / 16;
+
+  background: #0a1221;
+
+  overflow: hidden;
+}
+
+.profile-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* ============================================================
+   AUTOMATIC PLACEHOLDER GRAPHICS
+   ============================================================ */
+
+.profile-placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 16px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(56, 189, 248, 0.13),
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #14263d,
+      #080f1c
+    );
+
+  border: 1px solid rgba(56, 189, 248, 0.35);
+
+  overflow: hidden;
+}
+
+.profile-placeholder::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(56, 189, 248, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(56, 189, 248, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 32px 32px;
+
+  pointer-events: none;
+}
+
+.profile-placeholder::after {
+  content: '';
+
+  position: absolute;
+  inset: 5%;
+
+  border: 1px solid rgba(56, 189, 248, 0.15);
+
+  pointer-events: none;
+}
+
+.placeholder-emblem {
+  color: rgba(56, 189, 248, 0.35);
+
+  font-size: clamp(28px, 5vw, 84px);
+  font-weight: 900;
+
+  letter-spacing: 0.12em;
+}
+
+.placeholder-team-name {
+  position: relative;
+
+  margin-top: 12px;
+
+  max-width: 90%;
+
+  color: #e2e8f0;
+
+  font-size: clamp(18px, 2vw, 36px);
+  font-weight: bold;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   PLAYER PLACEHOLDER
+   ============================================================ */
+
+.player-placeholder-symbol {
+  color: rgba(56, 189, 248, 0.18);
+
+  font-size: clamp(24px, 3vw, 54px);
+  font-weight: 900;
+
+  letter-spacing: 0.08em;
+}
+
+.placeholder-player-name {
+  position: absolute;
+  bottom: 10%;
+
+  width: 88%;
+
+  padding: 12px 4px;
+
+  box-sizing: border-box;
+
+  color: #f1f5f9;
+
+  border-top: 1px solid rgba(56, 189, 248, 0.6);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.6);
+
+  background: rgba(5, 12, 24, 0.7);
+
+  font-size: clamp(15px, 1.6vw, 28px);
+  font-weight: bold;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   EMPTY PLAYER SLOT
+   ============================================================ */
+
+.empty-player-slot {
+  background:
+    linear-gradient(
+      135deg,
+      #101926,
+      #080e17
+    );
+
+  border-color: rgba(100, 116, 139, 0.35);
+}
+
+.empty-slot-symbol {
+  color: #475569;
+
+  font-size: clamp(42px, 5vw, 84px);
+  font-weight: 200;
+}
+
+.empty-slot-text {
+  color: #64748b;
+
+  font-size: clamp(14px, 1.2vw, 20px);
+  font-weight: 600;
+
+  text-align: center;
+  text-transform: uppercase;
+
+  letter-spacing: 2px;
+}
+
+.profile-not-found {
+  padding: 80px 20px;
+
+  text-align: center;
+
+  font-size: 24px;
+  color: #94a3b8;
+}
+
+
+/* ============================================================
+   RESPONSIVE TABLET AND SMARTPHONE
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+  .team-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-logo {
+    grid-column: span 2;
+  }
+
+  .profile-description {
+    grid-column: span 2;
+
+    padding: 24px;
+  }
+
+  .profile-team-title {
+    font-size: clamp(22px, 5vw, 36px);
+  }
+
+  .profile-description-text {
+    font-size: 16px;
+  }
+
+  .placeholder-player-name {
+    font-size: clamp(15px, 3.5vw, 24px);
+  }
+
+  .placeholder-team-name {
+    font-size: clamp(20px, 5vw, 36px);
+  }
+
+  .placeholder-emblem {
+    font-size: clamp(36px, 10vw, 72px);
+  }
+
+  .profile-back-button {
+    margin-left: 12px;
+  }
+}

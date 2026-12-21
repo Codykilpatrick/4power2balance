@@ -141,20 +141,19 @@ function calculateStandings(roundCount) {
   // Calculate OMW with a 33.33% floor.
 
   TEAM_ORDER.forEach(code => {
-    const team = teams[code];
+  const team = teams[code];
 
-    if (team.opponents.length) {
-      team.omw = team.opponents.reduce(
-        (sum, opponentCode) => {
-          const opponent = teams[opponentCode];
+  if (team.opponents.length) {
+    team.omw = team.opponents.reduce(
+      (sum, opponentCode) => {
+        const opponent = teams[opponentCode];
 
-          return sum + opponent.points / (3 * opponent.played)
-          );
-        },
-        0
-      ) / team.opponents.length;
-    }
-  });
+        return sum + opponent.points / (3 * opponent.played);
+      },
+      0
+    ) / team.opponents.length;
+  }
+});
 
   return TEAM_ORDER
     .map(code => teams[code])

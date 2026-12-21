@@ -18,9 +18,10 @@ function App() {
       <main className="flex-grow container mx-auto p-4 tet">
         
         
-        <SwissBracket results={results} />
+        
         <SwissHistory />
         <div className="Leaderboard"> <Leaderboard /> </div>
+        <SwissBracket results={results} />
         <RulesSection />
       </main>
       <Footer />

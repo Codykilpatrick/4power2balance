@@ -5,10 +5,7 @@ import React, { useState } from 'react';
 import teamData from './teamData';
 import playerData from './playerData';
 
-import {
-  teamProfiles,
-  playerProfiles
-} from './teamProfiles';
+import { playerProfiles } from './teamProfiles';
 
 
 // ============================================================

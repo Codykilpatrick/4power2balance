@@ -879,3 +879,132 @@
   }
 
 }
+/* ============================================================
+   TEAM PROFILE - EP DISPLAY
+   ============================================================ */
+
+.profile-team-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 16px;
+
+  width: 100%;
+}
+
+.profile-team-header .profile-team-title {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+
+/* ============================================================
+   TEAM EP
+   ============================================================ */
+
+.profile-team-ep {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  padding: 8px 18px;
+
+  color: #38bdf8;
+
+  background: rgba(56, 189, 248, 0.1);
+
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  border-radius: 6px;
+
+  font-size: clamp(18px, 1.6vw, 28px);
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+
+  text-shadow:
+    0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+
+/* ============================================================
+   PLAYER NAME
+   ============================================================ */
+
+.profile-player-name-text {
+  font-size: inherit;
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  color: #f1f5f9;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   PLAYER EP
+   ============================================================ */
+
+.profile-player-ep {
+  margin-top: 5px;
+
+  color: #38bdf8;
+
+  font-size: clamp(14px, 1.1vw, 20px);
+  font-weight: 600;
+
+  line-height: 1.2;
+  letter-spacing: 1px;
+
+  text-align: center;
+
+  text-shadow:
+    0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+
+/* ============================================================
+   RESPONSIVE EP DISPLAY
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+  .profile-team-header {
+    gap: 12px;
+  }
+
+  .profile-team-ep {
+    font-size: 20px;
+    padding: 6px 14px;
+  }
+
+  .profile-player-ep {
+    font-size: clamp(13px, 2.8vw, 18px);
+    margin-top: 4px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .profile-team-ep {
+    font-size: 16px;
+    padding: 5px 10px;
+  }
+
+  .profile-player-ep {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+
+}

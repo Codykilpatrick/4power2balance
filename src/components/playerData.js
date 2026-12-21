@@ -76,8 +76,8 @@ const playerData = [
   { name: 'MisterAG', EP: 10, matchesPlayed: 0, wins: 0, currentTeam: 'NauseousEmoji' },
   { name: 'remora-cesarean', EP: 10, matchesPlayed: 0, wins: 0, currentTeam: 'NauseousEmoji' },
   
-  { name: 'Stangdank', EP: 0, matchesPlayed: 0, wins: 0, currentTeam: 'Fixed or random' },
-  { name: 'Sel de Guérande', EP: 0, matchesPlayed: 0, wins: 0, currentTeam: 'Fixed or random' },
+  { name: 'Stangdank', EP: 0, matchesPlayed: 0, wins: 0, currentTeam: 'Fixed or Random' },
+  { name: 'Sel de Guérande', EP: 0, matchesPlayed: 0, wins: 0, currentTeam: 'Fixed or Random' },
   
   { name: 'Air', EP: 42, matchesPlayed: 4, wins: 1, currentTeam: 'ThirdFeather' },
   { name: 'aqua995', EP: 76, matchesPlayed: 4, wins: 1, currentTeam: 'ThirdFeather' },

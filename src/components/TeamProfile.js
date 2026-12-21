@@ -115,7 +115,7 @@ function TeamDescription({ team, profile }) {
 
       <p className="profile-description-text">
         {profile.description?.trim() ||
-          'This team has not provided a description yet.'}
+          'Favorite Map:\nFavorite Unit:\nFavorite Cap:'}
       </p>
 
     </div>

@@ -7,11 +7,22 @@ import Footer from './components/Footer';
 import teamData from './components/teamData'; // 
 import Leaderboard from './components/Leaderboard'; 
 import SwissHistory from './components/SwissHistory';
-
+import TeamProfile from './components/TeamProfile';
 
 function App() {
 
   const [results, ] = useState(teamData); 
+  const selectedTeamName = new URLSearchParams(
+  window.location.search
+).get('team');
+
+if (selectedTeamName) {
+  return (
+    <div className="bg-image min-h-screen">
+      <TeamProfile teamName={selectedTeamName} />
+    </div>
+  );
+}
   return (
     <div className="flex flex-col min-h-screen bg-image text-starlight-white">
       <Header />

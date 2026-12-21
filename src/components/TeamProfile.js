@@ -1,12 +1,10 @@
+
 // src/components/TeamProfile.js
 
 import React, { useState } from 'react';
 
 import teamData from './teamData';
 import playerData from './playerData';
-
-import { playerProfiles } from './teamProfiles';
-
 
 // ============================================================
 // NORMALIZE NAMES
@@ -18,21 +16,6 @@ function normalizeName(name) {
     .trim()
     .toLowerCase();
 }
-
-
-// ============================================================
-// FIND OPTIONAL PROFILE DATA
-// ============================================================
-
-function findProfile(profiles, name) {
-  const key = Object.keys(profiles).find(
-    profileName =>
-      normalizeName(profileName) === normalizeName(name)
-  );
-
-  return key ? profiles[key] : {};
-}
-
 
 // ============================================================
 // IMAGE WITH AUTOMATIC FALLBACK
@@ -55,17 +38,16 @@ function ProfileImage({ src, alt, children }) {
   );
 }
 
-
 // ============================================================
 // TEAM LOGO
 // ============================================================
 
-function TeamLogo({ team, profile }) {
+function TeamLogo({ team }) {
   return (
     <div className="profile-logo">
 
       <ProfileImage
-        src={profile.logo}
+        src={team.logo}
         alt={team.name}
       >
 
@@ -87,12 +69,11 @@ function TeamLogo({ team, profile }) {
   );
 }
 
-
 // ============================================================
 // TEAM DESCRIPTION
 // ============================================================
 
-function TeamDescription({ team, profile }) {
+function TeamDescription({ team }) {
 
   const defaultDescription = [
     'Favorite Map:',
@@ -101,7 +82,7 @@ function TeamDescription({ team, profile }) {
   ].join('\n');
 
   const description =
-    profile.description?.trim() || defaultDescription;
+    team.description?.trim() || defaultDescription;
 
   return (
     <div className="profile-description">
@@ -134,7 +115,6 @@ function TeamDescription({ team, profile }) {
   );
 }
 
-
 // ============================================================
 // PLAYER CARD
 // ============================================================
@@ -142,7 +122,6 @@ function TeamDescription({ team, profile }) {
 function PlayerCard({ player }) {
 
   const [loadedSrc, setLoadedSrc] = useState(null);
-
 
   // ==========================================================
   // EMPTY PLAYER SLOT
@@ -168,20 +147,9 @@ function PlayerCard({ player }) {
     );
   }
 
-
-  // ==========================================================
-  // LOAD OPTIONAL PLAYER PROFILE
-  // ==========================================================
-
-  const profile = findProfile(
-    playerProfiles,
-    player.name
-  );
-
   const imageLoaded =
-    Boolean(profile.card) &&
-    loadedSrc === profile.card;
-
+    Boolean(player.card) &&
+    loadedSrc === player.card;
 
   // ==========================================================
   // OPTIONAL PLAYER QUOTE
@@ -189,9 +157,7 @@ function PlayerCard({ player }) {
 
   const quote =
     player.quote?.trim() ||
-    profile.quote?.trim() ||
     '';
-
 
   // ==========================================================
   // RENDER PLAYER CARD
@@ -202,19 +168,18 @@ function PlayerCard({ player }) {
 
       {/* UPLOADED PLAYER ARTWORK */}
 
-      {profile.card && (
+      {player.card && (
         <img
-          src={profile.card}
+          src={player.card}
           alt={player.name}
           className="profile-image"
-          onLoad={() => setLoadedSrc(profile.card)}
+          onLoad={() => setLoadedSrc(player.card)}
           onError={() => setLoadedSrc(null)}
           style={{
             opacity: imageLoaded ? 1 : 0
           }}
         />
       )}
-
 
       {/* AUTOMATIC PLAYER PLACEHOLDER */}
 
@@ -228,7 +193,6 @@ function PlayerCard({ player }) {
         </div>
       )}
 
-
       {/* PERMANENT PLAYER INFORMATION OVERLAY */}
 
       <div
@@ -241,13 +205,11 @@ function PlayerCard({ player }) {
           {player.name}
         </div>
 
-
         {/* PLAYER EP */}
 
         <div className="profile-player-ep">
           {player.EP ?? 0} EP
         </div>
-
 
         {/* OPTIONAL PLAYER QUOTE */}
 
@@ -263,13 +225,11 @@ function PlayerCard({ player }) {
   );
 }
 
-
 // ============================================================
 // MAIN TEAM PROFILE
 // ============================================================
 
 export default function TeamProfile({ teamName }) {
-
 
   // ==========================================================
   // FIND TEAM
@@ -281,7 +241,6 @@ export default function TeamProfile({ teamName }) {
       normalizeName(teamName)
   );
 
-
   // ==========================================================
   // BACK TO TOURNAMENT
   // ==========================================================
@@ -289,7 +248,6 @@ export default function TeamProfile({ teamName }) {
   const backUrl = new URL(window.location.href);
 
   backUrl.searchParams.delete('team');
-
 
   // ==========================================================
   // HANDLE UNKNOWN TEAMS
@@ -314,17 +272,6 @@ export default function TeamProfile({ teamName }) {
     );
   }
 
-
-  // ==========================================================
-// FIND TEAM PROFILE
-// ==========================================================
-
-const profile = findProfile(
-  teamProfiles,
-  team.name
-);
-
-
   // ==========================================================
   // FIND ASSOCIATED PLAYERS
   // ==========================================================
@@ -334,7 +281,6 @@ const profile = findProfile(
       normalizeName(player.currentTeam) ===
       normalizeName(team.name)
   );
-
 
   // ==========================================================
   // MINIMUM OF FOUR PLAYER SLOTS
@@ -349,7 +295,6 @@ const profile = findProfile(
     { length: slotCount },
     (_, index) => players[index] || null
   );
-
 
   // ==========================================================
   // RENDER TEAM PROFILE
@@ -367,7 +312,6 @@ const profile = findProfile(
         ← Back to Tournament
       </a>
 
-
       {/* TEAM PROFILE GRID */}
 
       <div className="team-profile-grid">
@@ -376,17 +320,13 @@ const profile = findProfile(
 
         <TeamLogo
           team={team}
-          profile={profile}
         />
-
 
         {/* TEAM DESCRIPTION AND TEAM EP */}
 
         <TeamDescription
           team={team}
-          profile={profile}
         />
-
 
         {/* PLAYER CARDS */}
 

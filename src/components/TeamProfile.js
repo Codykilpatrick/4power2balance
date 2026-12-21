@@ -236,9 +236,6 @@ function PlayerCard({ player }) {
 
       <div
         className="placeholder-player-name"
-        style={{
-          opacity: imageLoaded ? 0.8 : 1
-        }}
       >
 
         {/* PLAYER NAME */}

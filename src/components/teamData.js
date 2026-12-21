@@ -1,36 +1,269 @@
-// src/resultsData.js
+// src/components/teamData.js
+
 const teamData = [
 
-  
-  { name: 'SOMA', EP: 30, points: 6, wins: 2, matchesPlayed: 2, currentMatchesPlayed: 2, currentPair: null, matchTime: 'Sunday' },
-  { name: 'TheHermits', EP: 11, points: 3, wins: 1, matchesPlayed: 2, currentMatchesPlayed: 2, currentPair: null, matchTime: 'Sunday' },
-  { name: 'Rage against the Aliens', EP: 8, points: 0, wins: 0, matchesPlayed: 2, currentMatchesPlayed: 2, currentPair: null, matchTime: 'Sunday' },
-  
-  { name: 'LirTnolikSimcler2xdd', EP: 31, points: 0, wins: 0, matchesPlayed: 0, currentMatchesPlayed: 0, currentPair: null, matchTime: 'Sunday 15:00 CEST' },
-  { name: 'The Singer', EP: 42, points: 3, wins: 0, matchesPlayed: 0, currentMatchesPlayed: 0, currentPair: null, matchTime: 'Thursday 22:00 BJT' },
-  { name: 'TooSlow', EP: 11, points: 0, wins: 0, matchesPlayed: 0, currentMatchesPlayed: 0, currentPair: null, matchTime: 'Sunday 15:00 CEST' },
-  
-  { name: 'I`d sin for that solar empire', EP: 11, points: 3, wins: 0, matchesPlayed: 4, currentMatchesPlayed: 4, currentPair: null, matchTime: 'I`d sin for that solar empire won' },
-  { name: 'two eggs, one kol and a pure eradica', EP: 14, points: 6, wins: 2, matchesPlayed: 4, currentMatchesPlayed: 4, currentPair: null, matchTime: "done" },
-  { name: 'The nameless ones', EP: 23, points: 9, wins: 3, matchesPlayed: 4, currentMatchesPlayed: 4, currentPair: null, matchTime: 'LirTnolikSimcler2xdd won' },
-  { name: 'Bankstreet Boys', EP: 20, points: 9, wins: 3, matchesPlayed: 4, currentMatchesPlayed: 4, currentPair: null, matchTime: 'Bankstreet Boys won' },
-  { name: 'Suneaters', EP: 14, points: 6, wins: 2, matchesPlayed: 4, currentMatchesPlayed: 4, currentPair: null, matchTime: 'Loong won' },
-  { name: 'Panda', EP: 12, points: 3, wins: 1, matchesPlayed: 4, currentMatchesPlayed: 4, currentPair: null, matchTime: 'Bankstreet Boys won' },
-  { name: 'Loong', EP: 19, points: 9, wins: 3, matchesPlayed: 4, currentMatchesPlayed: 4, currentPair: null, matchTime: 'Loong won' },
-  { name: 'ISS', EP: 6, points: 0, wins: 0, matchesPlayed: 3, currentMatchesPlayed: 4, currentPair: null, matchTime: 'I`d sin for that solar empire won' },
-  { name: 'Expandieren und Auslöschen', EP: 26, points: 0, wins: 0, matchesPlayed: 0, currentMatchesPlayed: 0, currentPair: null, matchTime: 'Expandieren und Auslöschen won' },
+  // ==========================================================
+  // PREVIOUS TOURNAMENTS
+  // ==========================================================
 
- 
+  {
+    name: 'SOMA',
+    code: '',
+    EP: 30,
+    points: 6,
+    currentPair: null,
+    matchTime: 'Sunday',
+    logo: '',
+    description: ''
+  },
 
-  
-  { name: 'Fleet CMD', EP: 46, points: 9, wins: 0, matchesPlayed: 5, currentMatchesPlayed: 5, currentPair: 1, matchTime: 'Fleet CMD won' },
-  { name: 'ThirdFeather', EP: 76, points: 3, wins: 0, matchesPlayed: 5, currentMatchesPlayed: 5, currentPair: 2, matchTime: 'Missile knows where it isnt won' },
-  { name: 'NauseousEmoji', EP: 10, points: 1, wins: 0, matchesPlayed: 5, currentMatchesPlayed: 5, currentPair: 1, matchTime: 'Fleet CMD won' },
-  { name: 'Deadly Alliance', EP: 0, points: 12, wins: 0, matchesPlayed: 5, currentMatchesPlayed: 5, currentPair: 3, matchTime: 'Deadly Alliance won' },
-  { name: 'Shield and Spear', EP: 0, points: 9, wins: 0, matchesPlayed: 5, currentMatchesPlayed: 5, currentPair: 4, matchTime: 'Shield and Spear won' },
-  { name: 'Fixed or Random', EP: 0, points: 4, wins: 0, matchesPlayed: 5, currentMatchesPlayed: 5, currentPair: 4, matchTime: 'Shield and Spear won' },
-  { name: 'Dad FPS & The Dial-Up kid', EP: 89, points: 12, wins: 0, matchesPlayed: 5, currentMatchesPlayed: 5, currentPair: 3, matchTime: 'Deadly Alliance won' },
-  { name: 'Missile knows where it isnt', EP: 35, points: 9, wins: 0, matchesPlayed: 5, currentMatchesPlayed: 5, currentPair: 2, matchTime: 'Missile knows where it isnt won' },
+  {
+    name: 'TheHermits',
+    code: '',
+    EP: 11,
+    points: 3,
+    currentPair: null,
+    matchTime: 'Sunday',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'Rage against the Aliens',
+    code: '',
+    EP: 8,
+    points: 0,
+    currentPair: null,
+    matchTime: 'Sunday',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'LirTnolikSimcler2xdd',
+    code: '',
+    EP: 31,
+    points: 0,
+    currentPair: null,
+    matchTime: 'Sunday 15:00 CEST',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'The Singer',
+    code: '',
+    EP: 42,
+    points: 3,
+    currentPair: null,
+    matchTime: 'Thursday 22:00 BJT',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'TooSlow',
+    code: '',
+    EP: 11,
+    points: 0,
+    currentPair: null,
+    matchTime: 'Sunday 15:00 CEST',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'I`d sin for that solar empire',
+    code: '',
+    EP: 11,
+    points: 3,
+    currentPair: null,
+    matchTime: 'I`d sin for that solar empire won',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'two eggs, one kol and a pure eradica',
+    code: '',
+    EP: 14,
+    points: 6,
+    currentPair: null,
+    matchTime: 'done',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'The nameless ones',
+    code: '',
+    EP: 23,
+    points: 9,
+    currentPair: null,
+    matchTime: 'LirTnolikSimcler2xdd won',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'Bankstreet Boys',
+    code: '',
+    EP: 20,
+    points: 9,
+    currentPair: null,
+    matchTime: 'Bankstreet Boys won',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'Suneaters',
+    code: '',
+    EP: 14,
+    points: 6,
+    currentPair: null,
+    matchTime: 'Loong won',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'Panda',
+    code: '',
+    EP: 12,
+    points: 3,
+    currentPair: null,
+    matchTime: 'Bankstreet Boys won',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'Loong',
+    code: '',
+    EP: 19,
+    points: 9,
+    currentPair: null,
+    matchTime: 'Loong won',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'ISS',
+    code: '',
+    EP: 6,
+    points: 0,
+    currentPair: null,
+    matchTime: 'I`d sin for that solar empire won',
+    logo: '',
+    description: ''
+  },
+
+  {
+    name: 'Expandieren und Auslöschen',
+    code: '',
+    EP: 26,
+    points: 0,
+    currentPair: null,
+    matchTime: 'Expandieren und Auslöschen won',
+    logo: '',
+    description: ''
+  },
+
+
+  // ==========================================================
+  // 4P2B EIDOLON
+  // ==========================================================
+
+  {
+    name: 'Fleet CMD',
+    code: 'FC',
+    EP: 46,
+    points: 9,
+    currentPair: 1,
+    matchTime: 'Fleet CMD won',
+    logo: '/profiles/teams/fleet-cmd.png',
+    description: ''
+  },
+
+  {
+    name: 'ThirdFeather',
+    code: '3F',
+    EP: 76,
+    points: 3,
+    currentPair: 2,
+    matchTime: 'Missile knows where it isnt won',
+    logo: '/profiles/teams/thirdfeather.png',
+    description: 'This is the team from aqua, the organizer of the tournament.'
+  },
+
+  {
+    name: 'NauseousEmoji',
+    code: 'NE',
+    EP: 10,
+    points: 1,
+    currentPair: 1,
+    matchTime: 'Fleet CMD won',
+    logo: '/profiles/teams/nauseousemoji.png',
+    description: ''
+  },
+
+  {
+    name: 'Deadly Alliance',
+    code: 'DA',
+    EP: 0,
+    points: 12,
+    currentPair: 3,
+    matchTime: 'Deadly Alliance won',
+    logo: '/profiles/teams/deadly-alliance.png',
+    description: ''
+  },
+
+  {
+    name: 'Shield and Spear',
+    code: 'SS',
+    EP: 0,
+    points: 9,
+    currentPair: 4,
+    matchTime: 'Shield and Spear won',
+    logo: '/profiles/teams/shield-and-spear.png',
+    description: ''
+  },
+
+  {
+    name: 'Fixed or Random',
+    code: 'FR',
+    EP: 0,
+    points: 4,
+    currentPair: 4,
+    matchTime: 'Shield and Spear won',
+    logo: '/profiles/teams/fixed-or-random.png',
+    description: ''
+  },
+
+  {
+    name: 'Dad FPS & The Dial-Up kid',
+    code: 'DD',
+    EP: 89,
+    points: 12,
+    currentPair: 3,
+    matchTime: 'Deadly Alliance won',
+    logo: '/profiles/teams/dad-fps.png',
+    description: ''
+  },
+
+  {
+    name: 'Missile knows where it isnt',
+    code: 'MK',
+    EP: 35,
+    points: 9,
+    currentPair: 2,
+    matchTime: 'Missile knows where it isnt won',
+    logo: '/profiles/teams/missile.png',
+    description: ''
+  }
+
 ];
 
 export default teamData;

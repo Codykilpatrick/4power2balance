@@ -627,7 +627,7 @@ export default function SwissHistory() {
         </table>
 
         <p className="text-xs text-metallic-grey mt-3">
-          Swiss standings only. OMW floor: 33.33%.
+          Final standings after bonus Round & Grand Final.
         </p>
 
       </div>
